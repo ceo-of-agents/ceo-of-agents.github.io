@@ -1,6 +1,49 @@
 (function () {
   'use strict';
 
+  var DL = 'https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest';
+
+  // Returns 'windows', 'mac', 'mobile' (phone or tablet) or 'other'.
+  function detect(nav) {
+    var ua = nav.userAgent || '';
+    var p = (nav.userAgentData && nav.userAgentData.platform) || ua;
+    if (/Android|iPhone|iPad/.test(p + ' ' + ua)) return 'mobile';
+    if (/Windows/.test(p)) return 'windows';
+    if (/Mac/i.test(p)) return nav.maxTouchPoints > 1 ? 'mobile' : 'mac';
+    return 'other';
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = { detect: detect };
+    return;
+  }
+
+  // Platform: label the hero button, put the detected card first. Both cards stay visible.
+  function setPrimary(btn, on) {
+    btn.classList.toggle('btn-primary', on);
+    btn.classList.toggle('btn-secondary', !on);
+  }
+  var os = detect(navigator);
+  window.detectPlatform = detect;
+  if (os !== 'other') {
+    var label = { mac: 'Download for macOS', windows: 'Download for Windows (early)', mobile: 'Get the desktop app' }[os];
+    document.querySelectorAll('[data-dl]').forEach(function (a) {
+      a.textContent = label;
+      a.setAttribute('href', os === 'mobile' ? '#download' : DL);
+    });
+    var other = document.getElementById('other');
+    if (other && os !== 'mobile') other.hidden = false;
+    var line = document.getElementById('mobile-line');
+    if (line && os === 'mobile') line.hidden = false;
+    var mac = document.getElementById('card-mac');
+    var win = document.getElementById('card-win');
+    if (os === 'windows' && mac && win) {
+      mac.parentNode.insertBefore(win, mac);
+      setPrimary(win.querySelector('.btn'), true);
+      setPrimary(mac.querySelector('.btn'), false);
+    }
+  }
+
   // Copy buttons
   var live = document.getElementById('live');
   document.querySelectorAll('.copy').forEach(function (btn) {
@@ -41,7 +84,7 @@
 
   clips.forEach(function (v) {
     v.removeAttribute('controls');
-    var btn = v.parentNode.querySelector('.toggle');
+    var btn = v.closest('.clip').querySelector('.toggle');
     if (!btn) return;
     btn.hidden = false;
     function label() {
@@ -71,6 +114,20 @@
       });
     }, { threshold: 0.5 });
     clips.forEach(function (v) { io.observe(v); });
+
+    // The hq line draws one step at a time, once, when the step's text is on screen
+    if (motion.matches) {
+      var root = document.documentElement;
+      root.classList.add('anim');
+      var so = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.closest('.step').classList.add('in');
+          so.unobserve(e.target);
+        });
+      }, { threshold: 0.3 });
+      document.querySelectorAll('.step-text').forEach(function (t) { so.observe(t); });
+    }
   }
   var onChange = function () { clips.forEach(sync); };
   if (motion.addEventListener) motion.addEventListener('change', onChange);

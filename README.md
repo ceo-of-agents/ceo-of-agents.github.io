@@ -1,6 +1,6 @@
 # ceo-of-agents.github.io
 
-The landing page for [ceo-of-agents](https://github.com/ceo-of-agents/ceo-of-agents-core), a Claude Code plugin with a Mac app: a chief of staff and departments that work from one git repo you own.
+The landing page for [ceo-of-agents](https://github.com/ceo-of-agents/ceo-of-agents-core), a Claude Code plugin with a desktop app for macOS and Windows: a chief of staff and departments that work from one git repo you own.
 
 ## Preview locally
 
