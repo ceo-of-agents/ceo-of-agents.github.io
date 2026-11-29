@@ -36,7 +36,7 @@ body {
 img, video, svg { max-width: 100%; }
 a {
   color: var(--link); text-decoration: underline; text-underline-offset: 3px;
-  transition: color 150ms, text-decoration-color 150ms;
+  transition: color 150ms var(--appear), text-decoration-color 150ms var(--appear);
 }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -71,7 +71,7 @@ code { font-family: var(--mono); }
 .nav a.gh-btn {
   gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; justify-content: center;
   border: 1px solid var(--border); border-radius: 8px; color: var(--text); text-decoration: none;
-  transition: color 150ms, border-color 150ms;
+  transition: color 150ms var(--appear), border-color 150ms var(--appear);
 }
 .nav a.gh-btn:hover { border-color: var(--link); color: var(--link); }
 @media (max-width: 479px) {
@@ -88,7 +88,7 @@ code { font-family: var(--mono); }
   min-height: 48px; padding: 10px 24px; border-radius: 8px;
   font-family: var(--mono); font-size: 16px; font-weight: 700;
   text-align: center; text-decoration: none; border: 1px solid transparent;
-  transition: color 150ms, background-color 150ms, border-color 150ms;
+  transition: color 150ms var(--appear), background-color 150ms var(--appear), border-color 150ms var(--appear);
 }
 .btn:hover { text-decoration: underline; }
 .btn-primary { background: var(--teal); color: var(--ink); }
@@ -238,7 +238,7 @@ h3 .marker { margin: -4px 12px 0 0; }
 .req { margin: 0 0 24px; padding-left: 24px; color: var(--text-2); font-size: 16px; }
 .early { font-size: 16px; }
 details { margin-top: 8px; }
-summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--text); }
+summary { display: list-item; padding: 10px 0; line-height: 24px; cursor: pointer; font-weight: 700; color: var(--text); }
 details p { color: var(--text-2); font-size: 16px; }
 
 /* Footer */
