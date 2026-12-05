@@ -238,7 +238,7 @@ h3 .marker { margin: -4px 12px 0 0; }
 .req { margin: 0 0 24px; padding-left: 24px; color: var(--text-2); font-size: 16px; }
 .early { font-size: 16px; }
 .need { list-style: none; margin: 0 0 48px; padding: 0; display: grid; gap: 24px; }
-@media (min-width: 720px) { .need { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+@media (min-width: 720px) { .need { grid-template-columns: repeat(2, 1fr); gap: 24px 32px; } }
 .need li { min-width: 0; }
 .need p { margin-bottom: 12px; }
 .need-head { font-weight: 700; }

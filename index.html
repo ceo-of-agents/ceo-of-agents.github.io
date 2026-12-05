@@ -57,7 +57,7 @@
           </div>
           <p class="other" id="other" hidden><a href="#download">Other platforms</a></p>
           <p class="plat-line">macOS (Apple silicon) · Windows 10 and 11 (early) · free and open source</p>
-          <p class="note">Needs a Claude account with Claude Code, and Git. <a href="#need">See what you need</a>.</p>
+          <p class="note"><a href="#need">Needs Claude Code</a>, Git and a Claude account. GitHub is optional.</p>
         </div>
         <div class="hero-tree">
 <svg class="tree" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="Diagram: you, then your chief of staff, then three departments; their work lands as commits on your hq.">
@@ -217,20 +217,25 @@
         <h3>What you need</h3>
         <ul class="need">
           <li>
-            <p class="need-head">A Claude account with Claude Code.</p>
-            <p>Claude Code is the engine your agents run on. It comes with Claude's paid plans. Install it and sign in once.</p>
-            <p><a href="https://code.claude.com/docs/en/setup">Get Claude Code</a></p>
+            <p class="need-head">Claude Code.</p>
+            <p>The engine the app runs on. On Windows, use the native installer.</p>
+            <p><a href="https://code.claude.com/docs/en/setup">Install Claude Code</a></p>
           </li>
           <li>
             <p class="need-head">Git.</p>
-            <p>Git keeps the history of your company's files, so every change is saved and can be undone.</p>
-            <p><a href="https://git-scm.com/downloads/win">Git for Windows</a><br>Run the installer and keep the default choices.</p>
+            <p>Keeps a safe history of your company's files, so every change can be undone.</p>
+            <p><a href="https://git-scm.com/downloads/win">Git for Windows</a><br>The defaults are fine.</p>
             <p><a href="https://git-scm.com/downloads/mac">Git for macOS</a></p>
           </li>
           <li>
-            <p class="need-head">A GitHub account, if you want one.</p>
-            <p>Optional. It gives your company a private online backup and lets you share it. You can add it later.</p>
+            <p class="need-head">A GitHub account (optional).</p>
+            <p>Not needed for the app. You only need it for the plugin-only path, or for an online backup of your company.</p>
             <p><a href="https://github.com/signup">Sign up for GitHub</a></p>
+          </li>
+          <li>
+            <p class="need-head">A Claude account, signed in.</p>
+            <p>Claude Code needs one. Sign in once after you install it.</p>
+            <p><a href="https://claude.ai/">Claude account</a></p>
           </li>
         </ul>
       </div>
@@ -265,7 +270,8 @@
               </div>
             </div>
           </li>
-          <li><strong>Open it the first time.</strong> The app is not signed yet, so your computer warns you once. Follow the steps on your card.</li>
+          <li><strong>Open it the first time.</strong> The app is not signed yet, so your computer warns you once. Follow the steps on your card.
+            <p class="first-run"><strong>On Windows:</strong> if you see "Windows protected your PC" (SmartScreen), click <strong>More info</strong>, then <strong>Run anyway</strong>.</p></li>
           <li><strong>Let the app finish getting ready.</strong> It checks that Claude Code and Git are ready, then offers to install the ceo-of-agents plugin for you.</li>
           <li><strong>Create your org.</strong> Answer a short guided setup about your company. The app builds your hq, then you start talking to your chief of staff.</li>
         </ol>
