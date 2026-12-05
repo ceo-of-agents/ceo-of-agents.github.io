@@ -53,11 +53,11 @@
           <p class="lead">A chief of staff frames every ask, departments do the work, and nothing important happens without your OK. It all lands in one git repo you own.</p>
           <div class="btn-row">
             <a class="btn btn-primary" data-dl href="#download">Download the app</a>
-            <a class="btn btn-secondary" href="#start">Install the Claude Code plugin</a>
+            <a class="btn btn-secondary" href="#plugin">Install the Claude Code plugin</a>
           </div>
           <p class="other" id="other" hidden><a href="#download">Other platforms</a></p>
           <p class="plat-line">macOS (Apple silicon) · Windows 10 and 11 (early) · free and open source</p>
-          <p class="note">Needs Claude Code on your computer, signed in.</p>
+          <p class="note">Needs a Claude account with Claude Code, and Git. <a href="#need">See what you need</a>.</p>
         </div>
         <div class="hero-tree">
 <svg class="tree" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="Diagram: you, then your chief of staff, then three departments; their work lands as commits on your hq.">
@@ -177,53 +177,81 @@
   <section class="block" id="start" aria-labelledby="h-start">
     <div class="wrap">
       <h2 id="h-start">Get started</h2>
-      <p class="intro">Two steps. The plugin sets up your hq; the app gives it a window.</p>
-      <div class="card">
-        <h3>1. Install the Claude Code plugin</h3>
-        <p>Works in the Claude Code terminal, desktop app or IDE extension. Open an empty folder for your hq in Claude Code and run these one at a time:</p>
-        <div class="cmd"><pre tabindex="0"><code>/plugin marketplace add ceo-of-agents/ceo-of-agents-core</code></pre><button class="copy" type="button" hidden data-copy="/plugin marketplace add ceo-of-agents/ceo-of-agents-core" aria-label="Copy command: /plugin marketplace add ceo-of-agents/ceo-of-agents-core">Copy</button></div>
-        <div class="cmd"><pre tabindex="0"><code>/plugin install ceo-of-agents@ceo-of-agents</code></pre><button class="copy" type="button" hidden data-copy="/plugin install ceo-of-agents@ceo-of-agents" aria-label="Copy command: /plugin install ceo-of-agents@ceo-of-agents">Copy</button></div>
-        <p class="caption-small">When asked where to install, pick project scope.</p>
-        <div class="cmd"><pre tabindex="0"><code>/ceo-of-agents:init-fleet</code></pre><button class="copy" type="button" hidden data-copy="/ceo-of-agents:init-fleet" aria-label="Copy command: /ceo-of-agents:init-fleet">Copy</button></div>
-        <p><a href="https://github.com/ceo-of-agents/ceo-of-agents-core#3-install">Full install guide</a></p>
+      <p class="intro">Two ways to start. The app is the easiest; the plugin is for people who already use Claude Code.</p>
+
+      <div id="need">
+        <h3>What you need</h3>
+        <ul class="need">
+          <li>
+            <p class="need-head">A Claude account with Claude Code.</p>
+            <p>Claude Code is the engine your agents run on. It comes with Claude's paid plans. Install it and sign in once.</p>
+            <p><a href="https://code.claude.com/docs/en/setup">Get Claude Code</a></p>
+          </li>
+          <li>
+            <p class="need-head">Git.</p>
+            <p>Git keeps the history of your company's files, so every change is saved and can be undone.</p>
+            <p><a href="https://git-scm.com/downloads/win">Git for Windows</a><br>Run the installer and keep the default choices.</p>
+            <p><a href="https://git-scm.com/downloads/mac">Git for macOS</a></p>
+          </li>
+          <li>
+            <p class="need-head">A GitHub account, if you want one.</p>
+            <p>Optional. It gives your company a private online backup and lets you share it. You can add it later.</p>
+            <p><a href="https://github.com/signup">Sign up for GitHub</a></p>
+          </li>
+        </ul>
       </div>
+
       <div class="step-b" id="download">
-        <h3>2. Download the desktop app</h3>
-        <p>Talk to your chief of staff, approve what waits on you and watch your departments work, in one window, on your own Claude Code.</p>
-        <p class="mobile-line" id="mobile-line" hidden>Download it on your Mac or Windows PC.</p>
-        <div class="platforms" id="platforms">
-          <div class="card" id="card-mac">
-            <h3>macOS</h3>
-            <ul class="req">
-              <li>Apple silicon, macOS 13 or later</li>
-              <li>Claude Code, signed in</li>
-              <li>git</li>
-              <li>GitHub CLI (<code>gh</code>), signed in, for in-app updates (optional)</li>
-            </ul>
-            <div class="btn-row"><a class="btn btn-primary" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for macOS</a></div>
-            <p class="note">On the release page, pick the .dmg file.</p>
-            <details>
-              <summary>First open on macOS</summary>
-              <p>The app is not notarized by Apple yet, so macOS blocks the first open of a downloaded copy: when macOS says "Not Opened", choose Done. Then open System Settings &gt; Privacy &amp; Security, scroll to Security and click Open Anyway next to "CEO of Agents". From then on it opens normally.</p>
-            </details>
-          </div>
-          <div class="card" id="card-win">
-            <h3>Windows <span class="chip chip-early">EARLY</span></h3>
-            <p class="early">Early version: not signed yet, and tested less than the macOS app. In-app updates are not available on Windows yet.</p>
-            <ul class="req">
-              <li>Windows 10 or 11</li>
-              <li>Claude Code, signed in</li>
-              <li>Git for Windows</li>
-            </ul>
-            <div class="btn-row"><a class="btn btn-secondary" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for Windows (early)</a></div>
-            <p class="note">On the release page, pick the Setup .exe file.</p>
-            <details>
-              <summary>First run on Windows</summary>
-              <p>The installer is not signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway. It installs for your user only, no administrator rights needed.</p>
-            </details>
-          </div>
+        <h3>Use the app <span class="chip chip-early">RECOMMENDED</span></h3>
+        <p>For macOS and Windows. Talk to your chief of staff, approve what waits on you and watch your departments work, in one window.</p>
+        <ol class="gs">
+          <li><strong>Get Claude Code and Git ready.</strong> See <a href="#need">What you need</a> above.</li>
+          <li><strong>Download the app.</strong> Pick your computer below.
+            <p class="mobile-line" id="mobile-line" hidden>Download it on your Mac or Windows PC.</p>
+            <div class="platforms" id="platforms">
+              <div class="card" id="card-mac">
+                <h3>macOS</h3>
+                <ul class="req">
+                  <li>Apple silicon, macOS 13 or later</li>
+                  <li>GitHub CLI (<code>gh</code>), signed in, for in-app updates (optional)</li>
+                </ul>
+                <div class="btn-row"><a class="btn btn-primary" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for macOS</a></div>
+                <p class="note">On the release page, pick the .dmg file.</p>
+                <p class="first-run"><strong>First open:</strong> macOS blocks the first open because the app is not notarized by Apple yet. When macOS says "Not Opened", click Done. Then open System Settings &gt; Privacy &amp; Security, scroll to Security and click Open Anyway next to "CEO of Agents". From then on it opens normally.</p>
+              </div>
+              <div class="card" id="card-win">
+                <h3>Windows <span class="chip chip-early">EARLY</span></h3>
+                <p class="early">Early version: not signed yet, and tested less than the macOS app. In-app updates are not available on Windows yet.</p>
+                <ul class="req">
+                  <li>Windows 10 or 11</li>
+                </ul>
+                <div class="btn-row"><a class="btn btn-secondary" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for Windows (early)</a></div>
+                <p class="note">On the release page, pick the Setup .exe file.</p>
+                <p class="first-run"><strong>First run:</strong> Windows may show a blue window that says "Windows protected your PC". Click More info, then Run anyway. It installs for your user only, no administrator rights needed.</p>
+              </div>
+            </div>
+          </li>
+          <li><strong>Open it the first time.</strong> The app is not signed yet, so your computer warns you once. Follow the steps on your card.</li>
+          <li><strong>Let the app finish getting ready.</strong> It checks that Claude Code and Git are ready, then offers to install the ceo-of-agents plugin for you.</li>
+          <li><strong>Create your org.</strong> Answer a short guided setup about your company. The app builds your hq, then you start talking to your chief of staff.</li>
+        </ol>
+      </div>
+
+      <div class="step-b" id="plugin">
+        <h3>I already use Claude Code</h3>
+        <p>Works in the Claude Code terminal, desktop app or IDE extension, on any computer where Claude Code runs.</p>
+        <div class="card">
+          <h4>Install</h4>
+          <p>Open an empty folder for your hq in Claude Code and run these one at a time:</p>
+          <div class="cmd"><pre tabindex="0"><code>/plugin marketplace add ceo-of-agents/ceo-of-agents-core</code></pre><button class="copy" type="button" hidden data-copy="/plugin marketplace add ceo-of-agents/ceo-of-agents-core" aria-label="Copy command: /plugin marketplace add ceo-of-agents/ceo-of-agents-core">Copy</button></div>
+          <div class="cmd"><pre tabindex="0"><code>/plugin install ceo-of-agents@ceo-of-agents</code></pre><button class="copy" type="button" hidden data-copy="/plugin install ceo-of-agents@ceo-of-agents" aria-label="Copy command: /plugin install ceo-of-agents@ceo-of-agents">Copy</button></div>
+          <p class="caption-small">When asked where to install, pick project scope.</p>
+          <h4 class="card-split">Set up your org</h4>
+          <div class="cmd"><pre tabindex="0"><code>/ceo-of-agents:init-fleet</code></pre><button class="copy" type="button" hidden data-copy="/ceo-of-agents:init-fleet" aria-label="Copy command: /ceo-of-agents:init-fleet">Copy</button></div>
+          <p>Starts a short guided setup: a few questions about your company, then it creates your hq, your chief of staff and your departments in this folder.</p>
+          <p><a href="https://github.com/ceo-of-agents/ceo-of-agents-core#3-install">Full install guide</a></p>
         </div>
-        <p class="note">Not on macOS or Windows? <a href="#start">The plugin</a> works wherever Claude Code runs.</p>
+        <p class="note">Not on macOS or Windows? <a href="#plugin">Use the plugin</a>: it works wherever Claude Code runs.</p>
       </div>
     </div>
   </section>
@@ -236,7 +264,7 @@
             <span>Your agents are the company.</span></h2>
           <div class="btn-row">
             <a class="btn btn-primary" data-dl href="#download">Download the app</a>
-            <a class="btn btn-secondary" href="#start">Install the Claude Code plugin</a>
+            <a class="btn btn-secondary" href="#plugin">Install the Claude Code plugin</a>
           </div>
         </div>
         <div class="hero-tree">

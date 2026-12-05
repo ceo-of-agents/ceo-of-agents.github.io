@@ -237,9 +237,18 @@ h3 .marker { margin: -4px 12px 0 0; }
 @media (min-width: 720px) { .platforms { grid-template-columns: 1fr 1fr; } }
 .req { margin: 0 0 24px; padding-left: 24px; color: var(--text-2); font-size: 16px; }
 .early { font-size: 16px; }
-details { margin-top: 8px; }
-summary { display: list-item; padding: 10px 0; line-height: 24px; cursor: pointer; font-weight: 700; color: var(--text); }
-details p { color: var(--text-2); font-size: 16px; }
+.need { list-style: none; margin: 0 0 48px; padding: 0; display: grid; gap: 24px; }
+@media (min-width: 720px) { .need { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+.need li { min-width: 0; }
+.need p { margin-bottom: 12px; }
+.need-head { font-weight: 700; }
+.gs { margin: 24px 0 0; padding-left: 28px; }
+.gs > li { margin-bottom: 16px; padding-left: 4px; }
+.gs > li:last-child { margin-bottom: 0; }
+.gs .platforms { margin-top: 16px; }
+.first-run { color: var(--text); font-size: 16px; margin: 0; }
+.card h4 { font-size: 18px; line-height: 1.2; margin: 0 0 12px; }
+.card .card-split { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
 
 /* Footer */
 .site-footer { background: var(--bg); border-top: 1px solid var(--rule); padding: 32px 0 48px; }
