@@ -270,3 +270,34 @@ h3 .marker { margin: -4px 12px 0 0; }
   .hero .t-line { stroke-dasharray: 1; animation: draw var(--dur, 500ms) var(--draw) var(--d, 0ms) both; }
   .hero .t-node { animation: pop 300ms var(--pop) var(--d, 0ms) both; }
 }
+
+/* Built with ceo-of-agents strip */
+.built-strip {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, var(--ink) 8%, var(--ink) 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, var(--ink) 8%, var(--ink) 92%, transparent);
+}
+.built-track { display: flex; width: max-content; }
+.built-set { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
+.built-set > li { flex: none; display: flex; margin-right: 24px; }
+.built-item {
+  display: flex; align-items: center; gap: 16px; width: 340px; padding: 16px;
+  color: var(--text); text-decoration: none;
+}
+.built-item img { flex: none; width: 56px; height: 56px; border-radius: 8px; display: block; }
+.built-item strong { display: block; font-size: 18px; line-height: 1.2; margin-bottom: 4px; }
+.built-desc { display: block; color: var(--text-2); font-size: 15px; line-height: 1.4; }
+.built-item:hover, .built-item:focus-visible { border-color: var(--link); }
+@media (prefers-reduced-motion: no-preference) {
+  .built-track { animation: built-scroll 40s linear infinite; }
+  .built-strip:hover .built-track, .built-strip:focus-within .built-track { animation-play-state: paused; }
+}
+@keyframes built-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .built-strip { -webkit-mask-image: none; mask-image: none; }
+  .built-track { display: block; width: auto; }
+  .built-set[aria-hidden="true"] { display: none; }
+  .built-set { flex-wrap: wrap; justify-content: center; padding: 0 16px; }
+  .built-set > li { margin: 0 12px 24px; }
+  .built-item { max-width: calc(100vw - 56px); }
+}
