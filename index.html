@@ -29,322 +29,205 @@
 <script src="script.js" defer></script>
 </head>
 <body>
-<a class="skip on-ink" href="#content">Skip to content</a>
+<a class="skip" href="#content">Skip to content</a>
 
-<header class="site-header">
+<header id="top">
   <div class="wrap">
-    <a class="lockup" href="./"><img src="assets/logo-lockup.svg" alt="ceo-of-agents" width="182" height="48"></a>
-    <nav class="nav" aria-label="Project links">
-      <a href="#how">How it works</a>
-      <a href="#download">Download</a>
-      <a class="gh-btn" href="https://github.com/ceo-of-agents" aria-label="ceo-of-agents on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="gh-label">GitHub</span></a>
+    <nav aria-label="Main">
+      <a class="logo" href="#top" aria-label="ceo-of-agents, top of page"><img src="assets/logo-mark.svg" width="48" height="48" alt=""><span class="word">ceo-of-agents</span></a>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#watch">Watch</a></li>
+        <li><a href="#get">Get it</a></li>
+        <li><a href="https://github.com/ceo-of-agents">GitHub</a></li>
+      </ul>
     </nav>
   </div>
 </header>
 
-<main id="content" tabindex="-1">
-  <section class="hero on-ink">
+<main id="content">
+  <section id="hero" class="stage">
+    <div class="stagebg" aria-hidden="true"><div class="aurora"></div><div class="floor"></div><div class="fade"></div></div>
     <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <p class="chip">CLAUDE CODE PLUGIN · DESKTOP APP</p>
-          <h1 class="tagline">You're the CEO.
-            <span>Your agents are the company.</span></h1>
-          <p class="lead">A chief of staff frames every ask, departments do the work, and nothing important happens without your OK. It all lands in one git repo you own.</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" data-dl href="#download">Download the app</a>
-            <a class="btn btn-secondary" href="#plugin">Install the Claude Code plugin</a>
-          </div>
-          <p class="other" id="other" hidden><a href="#download">Other platforms</a></p>
-          <p class="plat-line">macOS (Apple silicon) · Windows 10 and 11 (early) · free and open source</p>
-          <p class="note"><a href="#need">Needs Claude Code</a>, Git and a Claude account. GitHub is optional.</p>
+      <div class="herocopy">
+        <span class="chip">Claude Code plugin and desktop app</span>
+        <h1><span class="t1">You're the CEO.</span><span class="t2">Your agents are the company.</span></h1>
+        <p class="lead">A chief of staff and departments that work from one git repo you own, and wait for your OK before anything important.</p>
+        <div class="dls" data-osgroup>
+          <a class="btn" data-os="mac" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for macOS</a>
+          <a class="btn" data-os="win" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for Windows</a>
         </div>
-        <div class="hero-tree">
-<svg class="tree" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="Diagram: you, then your chief of staff, then three departments; their work lands as commits on your hq.">
-<line class="t-hq t-line" pathLength="1" style="--dur:600ms" x1="20" y1="288" x2="540" y2="288"/>
-<path class="t-con t-line" pathLength="1" style="--d:60ms;--dur:200ms" d="M280 54V96"/>
-<path class="t-con t-line" pathLength="1" style="--d:200ms;--dur:400ms" d="M280 140V162H100V186M280 140V186M280 140V162H460V186"/>
-<path class="t-con t-line" pathLength="1" style="--d:700ms;--dur:200ms" d="M100 226V279M280 226V279M460 226V279"/>
-<g class="t-node"><rect x="230" y="10" width="100" height="44" rx="22" fill="#A78BFA"/><text x="280" y="38" text-anchor="middle" fill="#0F172A">You</text></g>
-<g class="t-node" style="--d:80ms"><rect x="190" y="96" width="180" height="44" rx="22" fill="#2DD4BF"/><text x="280" y="124" text-anchor="middle" fill="#0F172A">Chief of staff</text></g>
-<g class="t-node" style="--d:500ms"><rect class="t-pill" x="35" y="186" width="130" height="40" rx="8"/><text x="100" y="211" text-anchor="middle" fill="#F8FAFC">Engineering</text></g>
-<g class="t-node" style="--d:540ms"><rect class="t-pill" x="215" y="186" width="130" height="40" rx="8"/><text x="280" y="211" text-anchor="middle" fill="#F8FAFC">Design</text></g>
-<g class="t-node" style="--d:580ms"><rect class="t-pill" x="395" y="186" width="130" height="40" rx="8"/><text x="460" y="211" text-anchor="middle" fill="#F8FAFC">Growth</text></g>
-<circle class="t-ring t-node" style="--d:800ms" cx="100" cy="288" r="9"/>
-<circle class="t-ring t-node" style="--d:840ms" cx="280" cy="288" r="9"/>
-<circle class="t-ring t-node" style="--d:880ms" cx="460" cy="288" r="9"/>
-</svg>
+        <div><a class="link2" href="#get-plugin">Install the Claude Code plugin</a></div>
+        <p class="small">Free and open source.</p>
+      </div>
+
+      <div id="plate" role="img" aria-label="Org chart: you at the top, then your chief of staff, then engineering, design and growth, each landing its work as a commit on one hq line.">
+        <svg id="lines" aria-hidden="true"></svg>
+        <span id="hqlabel" aria-hidden="true">hq</span>
+        <div class="tree" aria-hidden="true">
+          <div id="you" class="node">You</div>
+          <div id="cos" class="node">Chief of staff</div>
+          <div class="cols">
+            <div class="col" style="--n:1">
+              <div class="dept"><div class="thumb"><img src="assets/media/department-chat-900.webp" width="150" height="80" alt="" loading="lazy"></div><div class="node">Engineering</div><div class="status">fixing login</div></div>
+              <div class="commit"><span class="ring"></span><span class="cmsg">fix: login bug</span></div>
+            </div>
+            <div class="col" style="--n:2">
+              <div class="dept"><div class="thumb"><img src="assets/media/org-chart-900.webp" width="150" height="80" alt="" loading="lazy"></div><div class="node">Design</div><div class="status">reviewing visuals</div></div>
+              <div class="commit"><span class="ring"></span><span class="cmsg">docs: visuals review</span></div>
+            </div>
+            <div class="col" style="--n:3">
+              <div class="dept"><div class="thumb"><img src="assets/media/hero-900.webp" width="150" height="80" alt="" loading="lazy"></div><div class="node">Growth</div><div class="status">drafting post</div></div>
+              <div class="commit"><span class="ring"></span><span class="cmsg">draft: launch post</span></div>
+            </div>
+          </div>
         </div>
       </div>
-      <figure class="plate hero-shot"><img src="assets/media/hero-1800.webp" srcset="assets/media/hero-900.webp 900w, assets/media/hero-1800.webp 1800w" sizes="(min-width: 1184px) 1120px, (min-width: 720px) calc(100vw - 64px), calc(100vw - 32px)" width="1442" height="902" fetchpriority="high" alt="The CEO of Agents window: on the left, the list of orgs; in the middle, a conversation with the chief of staff, Ada, with a formatted reply and a finished task summary; on the right, the Waiting on you list with three items to approve or decide, and the org's initiatives"></figure>
     </div>
   </section>
 
-  <section class="block" id="how" aria-labelledby="h-how">
+  <div class="drop" id="drop" aria-hidden="true"></div>
+
+  <section id="watch" class="stage">
+    <div class="stagebg" aria-hidden="true"></div>
     <div class="wrap">
-      <h2 id="h-how">How it works</h2>
-      <p class="intro">One loop, every day. Each step lands on your hq as a commit.</p>
+      <h2>Watch it work</h2>
+      <div class="vwrap" id="vwrap">
+        <div class="vglow" aria-hidden="true"></div>
+        <div class="vplate">
+          <video id="tour" width="1920" height="1080" preload="none" playsinline controls poster="assets/media/product-video-poster.webp" aria-label="A 90-second tour of the plugin and the app"><source src="assets/media/product-video-720.mp4" type="video/mp4" media="(max-width: 760px)"><source src="assets/media/product-video.mp4" type="video/mp4"></video>
+          <script>
+            /* With JavaScript the video starts from the Play button and shows its controls after that.
+               Without JavaScript the native controls stay on and the button is hidden. */
+            document.documentElement.classList.add('js');
+            document.getElementById('tour').controls = false;
+          </script>
+          <button class="play" id="play" type="button" aria-label="Play the 90-second tour"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M2 1.5v23l20-11.5z"/></svg><span>Play</span></button>
+        </div>
+      </div>
+      <p class="cap">A 90-second tour of the plugin and the app.</p>
+    </div>
+  </section>
+
+  <div class="spinebox wrap" id="box">
+    <div class="spine" aria-hidden="true"></div>
+
+    <section class="sec" id="how">
+      <h2><span class="rm" aria-hidden="true"></span>How a day runs</h2>
       <ol class="steps">
-        <li class="step you">
-          <span class="spine" aria-hidden="true"></span>
-          <div class="step-text">
-            <p class="chip step-label">YOU ASK</p>
-            <h3>Say what you need, in plain words</h3>
-            <p>Open a session and your chief of staff gives you a short status and what waits on you. Ask for anything: it turns the ask into a decision, a task for a department or a note.</p>
+        <li class="step">
+          <div class="txt"><div class="mark"><span class="rm" aria-hidden="true"></span><span class="msg">ask: redo the pricing page</span></div><h3>You ask</h3></div>
+          <div class="media" data-side="-1">
+            <figure class="scene"><div class="plate"><video width="1442" height="902" muted loop playsinline preload="none" poster="assets/media/dispatch-poster.webp" aria-label="Animation: you ask the chief of staff for a change; it is sent to a department, shown as running."><source src="assets/media/dispatch.mp4" type="video/mp4"></video><button class="scene-toggle" type="button" aria-label="Pause animation" hidden></button></div><figcaption>Ask in plain words, in the app or in Claude Code.</figcaption></figure>
           </div>
-          <div class="step-media">
-            <div class="clip"><div class="plate"><video class="clip-video" width="1442" height="902" controls muted loop playsinline preload="none" poster="assets/media/dispatch-poster.webp" aria-label="Animation: you ask the chief of staff to fix a typo on the login page; the chief of staff sends the work to the engineering department, shown as running, then done; a label says a handoff is waiting"><source src="assets/media/dispatch.mp4" type="video/mp4"></video></div>
-              <button class="toggle" type="button" hidden>Play</button></div>
-            <p class="caption"><strong>One thread</strong> with your chief of staff that keeps going across days, in the app or in Claude Code.</p>
+        </li>
+        <li class="step flip">
+          <div class="txt"><div class="mark"><span class="rm" aria-hidden="true"></span><span class="msg">route: to engineering</span></div><h3>It routes</h3></div>
+          <div class="media" data-side="1">
+            <!-- Still until the recording exists. To switch to the animation, add before the <img>:
+                 <video width="1442" height="902" muted loop playsinline preload="none" poster="assets/media/org-chart-1800.webp" aria-label="..."><source src="assets/media/scene-org-chart.mp4" type="video/mp4"></video>
+                 The still hides itself and script.js adds the pause button. Scenes C and E work the same way. -->
+            <figure class="scene"><div class="plate"><img class="still" src="assets/media/org-chart-1800.webp" width="1442" height="902" alt="Animation: the org chart, with you at the top, the chief of staff, and three departments whose status changes as they work." loading="lazy"></div><figcaption>Your micro-org: a chief of staff and departments at work.</figcaption></figure>
           </div>
         </li>
         <li class="step">
-          <span class="spine" aria-hidden="true"></span>
-          <div class="step-text">
-            <p class="chip step-label">IT ROUTES</p>
-            <h3>Your chief of staff sends it to the right department</h3>
-            <p>Engineering, design, growth or your own. You pick the departments, name them and decide how they work. Each has its own charter and its own tools.</p>
+          <div class="txt"><div class="mark"><span class="rm" aria-hidden="true"></span><span class="msg">handoff: pricing page ready</span></div><h3>They work</h3></div>
+          <div class="media" data-side="-1">
+            <figure class="scene"><div class="plate"><img class="still" src="assets/media/department-chat-1800.webp" width="1442" height="902" alt="Animation: a department finishes its work in its chat and hands back a note with the Hand over button." loading="lazy"></div><figcaption>Departments work side by side and hand back a note.</figcaption></figure>
           </div>
-          <div class="step-media">
-            <figure class="plate"><img src="assets/media/org-chart-1800.webp" srcset="assets/media/org-chart-900.webp 900w, assets/media/org-chart-1800.webp 1800w" sizes="(min-width: 960px) 616px, (min-width: 720px) calc(100vw - 128px), calc(100vw - 72px)" width="1442" height="902" loading="lazy" alt="The org chart: you at the top, the chief of staff Ada below, and three departments with their model and status; engineering is running"></figure>
-            <p class="caption"><strong>Your org chart:</strong> you at the top, your chief of staff, then the departments and what each is doing.</p>
+        </li>
+        <li class="step flip violet">
+          <div class="txt"><div class="mark"><span class="rm" aria-hidden="true"></span><span class="msg">ok: merge approved</span></div><h3>You approve</h3></div>
+          <div class="media" data-side="1">
+            <figure class="scene"><div class="plate"><video width="1442" height="902" muted loop playsinline preload="none" poster="assets/media/approve-poster.webp" aria-label="Animation: in the Waiting on you list you approve an item; it leaves the list."><source src="assets/media/approve.mp4" type="video/mp4"></video><button class="scene-toggle" type="button" aria-label="Pause animation" hidden></button></div><figcaption>Safe work just happens. Merging, publishing, spending and contacting people wait for you.</figcaption></figure>
           </div>
         </li>
         <li class="step">
-          <span class="spine" aria-hidden="true"></span>
-          <div class="step-text">
-            <p class="chip step-label">THEY WORK</p>
-            <h3>Departments do the work, side by side</h3>
-            <p>Each department does the work, then leaves a handoff for your chief of staff, so you read one summary instead of every step.</p>
-          </div>
-          <div class="step-media">
-            <figure class="plate"><img src="assets/media/department-chat-1800.webp" srcset="assets/media/department-chat-900.webp 900w, assets/media/department-chat-1800.webp 1800w" sizes="(min-width: 960px) 616px, (min-width: 720px) calc(100vw - 128px), calc(100vw - 72px)" width="1442" height="902" loading="lazy" alt="A chat with the engineering department, Max, with a reply and the Hand over button"></figure>
-            <p class="caption"><strong>Department chats</strong> that run side by side and end with a handoff.</p>
-          </div>
-        </li>
-        <li class="step you seg-v">
-          <span class="spine" aria-hidden="true"></span>
-          <div class="step-text">
-            <p class="chip step-label">YOU APPROVE</p>
-            <h3><span class="marker violet" aria-hidden="true"></span>Nothing important without your OK</h3>
-            <p>Safe work, like drafts and research, just happens. Anything that goes outside or can't be undone waits for you: merging, publishing, spending money, contacting people. Each item has a short code, so you clear several at once: "Approve ACME-A2, ACME-A3."</p>
-          </div>
-          <div class="step-media">
-            <div class="clip"><div class="plate"><video class="clip-video" width="1442" height="902" controls muted loop playsinline preload="none" poster="assets/media/approve-poster.webp" aria-label="Animation: in the Waiting on you list you approve an item; an undo bar counts down for four seconds; the item leaves the list and the counter drops by one"><source src="assets/media/approve.mp4" type="video/mp4"></video></div>
-              <button class="toggle" type="button" hidden>Play</button></div>
-            <figure class="plate narrow"><img src="assets/media/permission-1800.webp" srcset="assets/media/permission-900.webp 900w, assets/media/permission-1800.webp 1800w" sizes="(min-width: 960px) 410px, (min-width: 720px) calc(100vw - 128px), calc(100vw - 72px)" width="1442" height="902" loading="lazy" alt="A permission card in the conversation: Claude Code asks to run git push origin feat/x, with the buttons Allow, Always allow and Deny"></figure>
-            <p class="caption"><strong>Waiting on you:</strong> every approval and decision in one list. Approve, decline or pick an option in one click, with undo.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="spine" aria-hidden="true"></span>
-          <div class="step-text">
-            <p class="chip step-label">IT'S WRITTEN DOWN</p>
-            <h3>Everything lands in one git repo you own</h3>
-            <p>Your hq is a git repo on your computer, and a private repo on GitHub if you want. Decisions, plans, briefs and numbers land there as commits, and every session starts from it, so nothing depends on a chat history.</p>
-          </div>
-          <div class="step-media">
-            <figure class="plate"><img src="assets/diagram.svg" width="1200" height="520" loading="lazy" alt="Diagram: you, then your chief of staff, then the departments; every decision lands as a commit in your hq."></figure>
-            <p class="caption"><strong>hq health</strong> at a glance in the app: in sync, pushed, nothing left running.</p>
-          </div>
+          <div class="txt"><div class="mark"><span class="rm" aria-hidden="true"></span><span class="msg">docs: record decision</span></div><h3>It's written down</h3><p>Every decision lands as a commit.</p></div>
         </li>
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <section class="band" id="trust" aria-labelledby="h-trust">
-    <div class="wrap">
-      <h2 id="h-trust">What it never does</h2>
-      <ul class="trust">
-        <li><span class="marker" aria-hidden="true"></span><div><p class="t-head">No servers.</p><p class="t-sub">It runs on your computer, only while you have a session open. Nothing runs in the background.</p></div></li>
-        <li><span class="marker" aria-hidden="true"></span><div><p class="t-head">No extra API keys.</p><p class="t-sub">It works on your own Claude Code. The app never asks for a password or an API key, never reads your credentials and never calls the Claude API itself.</p></div></li>
-        <li><span class="marker violet" aria-hidden="true"></span><div><p class="t-head">No surprises.</p><p class="t-sub">Merging, publishing, spending money and contacting people always wait for your OK.</p></div></li>
-        <li><span class="marker" aria-hidden="true"></span><div><p class="t-head">No lock-in.</p><p class="t-sub">Your hq is plain files in a git repo you own. Free and open source, MIT licence.</p></div></li>
+    <section class="sec" id="repo">
+      <h2><span class="rm" aria-hidden="true"></span>A folder you own</h2>
+      <p class="sub">Your company lives in a git repo on your computer.</p>
+      <div class="two">
+        <div class="box" role="img" aria-label="File tree of acme-hq: company state, decisions, departments and inbox folders.">
+          <ul aria-hidden="true">
+            <li>acme-hq/</li>
+            <li class="in">company/state.md <span class="c">what waits on you</span></li>
+            <li class="in">decisions/ <span class="c">never rewritten</span></li>
+            <li class="in">departments/ <span class="c">one charter each</span></li>
+            <li class="in">inbox/ <span class="c">handoffs</span></li>
+          </ul>
+        </div>
+        <div class="box" role="img" aria-label="Git log of acme-hq with three recent commits.">
+          <ul aria-hidden="true">
+            <li><span class="h">a41c2e0</span> docs: record decision</li>
+            <li><span class="h">9b03f1d</span> ok: merge approved</li>
+            <li><span class="h">77e2ab4</span> handoff: pricing page ready</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="pills">
+        <li>No servers</li>
+        <li>No extra API keys</li>
+        <li>No lock-in</li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="block" id="watch" aria-labelledby="h-watch">
-    <div class="wrap">
-      <h2 id="h-watch">Watch it work</h2>
-      <div class="plate watch">
-        <video width="1920" height="1080" controls preload="none" playsinline poster="assets/media/product-video-poster.webp"><source src="assets/media/product-video.mp4" type="video/mp4"></video>
-      </div>
-      <p class="caption">A short tour of the plugin and the app. <a href="https://github.com/ceo-of-agents/ceo-of-agents-core#readme">More on GitHub</a></p>
-    </div>
-  </section>
-
-  <section class="block" id="built-with" aria-labelledby="h-built">
-    <div class="wrap">
-      <h2 id="h-built">Built with ceo-of-agents</h2>
-    </div>
-    <div class="built-strip">
-      <div class="built-track">
-        <ul class="built-set">
-<li><a class="built-item card" href="https://github.com/partitelle"><img src="assets/partitelle-app-icon.svg" width="56" height="56" loading="lazy" alt="partitelle logo"><span><strong>partitelle</strong><span class="built-desc">Organize your weekly game: sign-ups, teams and reminders.</span></span></a></li>
-<li><a class="built-item card" href="https://github.com/ceo-of-agents/ceo-of-agents-core"><img src="assets/app-icon.svg" width="56" height="56" loading="lazy" alt="ceo-of-agents logo"><span><strong>ceo-of-agents</strong><span class="built-desc">This plugin is built by its own org.</span></span></a></li>
-        </ul>
-        <ul class="built-set" aria-hidden="true">
-<li><a class="built-item card" href="https://github.com/partitelle" tabindex="-1"><img src="assets/partitelle-app-icon.svg" width="56" height="56" loading="lazy" alt="partitelle logo"><span><strong>partitelle</strong><span class="built-desc">Organize your weekly game: sign-ups, teams and reminders.</span></span></a></li>
-<li><a class="built-item card" href="https://github.com/ceo-of-agents/ceo-of-agents-core" tabindex="-1"><img src="assets/app-icon.svg" width="56" height="56" loading="lazy" alt="ceo-of-agents logo"><span><strong>ceo-of-agents</strong><span class="built-desc">This plugin is built by its own org.</span></span></a></li>
-        </ul>
-        <ul class="built-set" aria-hidden="true">
-<li><a class="built-item card" href="https://github.com/partitelle" tabindex="-1"><img src="assets/partitelle-app-icon.svg" width="56" height="56" loading="lazy" alt="partitelle logo"><span><strong>partitelle</strong><span class="built-desc">Organize your weekly game: sign-ups, teams and reminders.</span></span></a></li>
-<li><a class="built-item card" href="https://github.com/ceo-of-agents/ceo-of-agents-core" tabindex="-1"><img src="assets/app-icon.svg" width="56" height="56" loading="lazy" alt="ceo-of-agents logo"><span><strong>ceo-of-agents</strong><span class="built-desc">This plugin is built by its own org.</span></span></a></li>
-        </ul>
-        <ul class="built-set" aria-hidden="true">
-<li><a class="built-item card" href="https://github.com/partitelle" tabindex="-1"><img src="assets/partitelle-app-icon.svg" width="56" height="56" loading="lazy" alt="partitelle logo"><span><strong>partitelle</strong><span class="built-desc">Organize your weekly game: sign-ups, teams and reminders.</span></span></a></li>
-<li><a class="built-item card" href="https://github.com/ceo-of-agents/ceo-of-agents-core" tabindex="-1"><img src="assets/app-icon.svg" width="56" height="56" loading="lazy" alt="ceo-of-agents logo"><span><strong>ceo-of-agents</strong><span class="built-desc">This plugin is built by its own org.</span></span></a></li>
-        </ul>
-        <ul class="built-set" aria-hidden="true">
-<li><a class="built-item card" href="https://github.com/partitelle" tabindex="-1"><img src="assets/partitelle-app-icon.svg" width="56" height="56" loading="lazy" alt="partitelle logo"><span><strong>partitelle</strong><span class="built-desc">Organize your weekly game: sign-ups, teams and reminders.</span></span></a></li>
-<li><a class="built-item card" href="https://github.com/ceo-of-agents/ceo-of-agents-core" tabindex="-1"><img src="assets/app-icon.svg" width="56" height="56" loading="lazy" alt="ceo-of-agents logo"><span><strong>ceo-of-agents</strong><span class="built-desc">This plugin is built by its own org.</span></span></a></li>
-        </ul>
-        <ul class="built-set" aria-hidden="true">
-<li><a class="built-item card" href="https://github.com/partitelle" tabindex="-1"><img src="assets/partitelle-app-icon.svg" width="56" height="56" loading="lazy" alt="partitelle logo"><span><strong>partitelle</strong><span class="built-desc">Organize your weekly game: sign-ups, teams and reminders.</span></span></a></li>
-<li><a class="built-item card" href="https://github.com/ceo-of-agents/ceo-of-agents-core" tabindex="-1"><img src="assets/app-icon.svg" width="56" height="56" loading="lazy" alt="ceo-of-agents logo"><span><strong>ceo-of-agents</strong><span class="built-desc">This plugin is built by its own org.</span></span></a></li>
+    <section class="sec" id="built">
+      <h2><span class="rm" aria-hidden="true"></span>Built with ceo-of-agents</h2>
+      <div class="built" id="builtline">
+        <ul class="projects">
+          <li><span class="hqring" aria-hidden="true"></span><a class="proj" href="https://github.com/partitelle"><img src="assets/partitelle-app-icon.svg" width="56" height="56" alt="" loading="lazy"><span><span class="pname">partitelle</span><span class="pline">Organize your weekly game: sign-ups, teams and reminders.</span></span></a></li>
+          <li><span class="hqring" aria-hidden="true"></span><a class="proj" href="https://github.com/ceo-of-agents/ceo-of-agents-core"><img src="assets/app-icon.svg" width="56" height="56" alt="" loading="lazy"><span><span class="pname">ceo-of-agents</span><span class="pline">Built by its own org.</span></span></a></li>
         </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="block" id="start" aria-labelledby="h-start">
-    <div class="wrap">
-      <h2 id="h-start">Get started</h2>
-      <p class="intro">Two ways to start. The app is the easiest; the plugin is for people who already use Claude Code.</p>
-
-      <div id="need">
-        <h3>What you need</h3>
-        <ul class="need">
-          <li>
-            <p class="need-head">Claude Code.</p>
-            <p>The engine the app runs on. On Windows, use the native installer.</p>
-            <p><a href="https://code.claude.com/docs/en/setup">Install Claude Code</a></p>
-          </li>
-          <li>
-            <p class="need-head">Git.</p>
-            <p>Keeps a safe history of your company's files, so every change can be undone.</p>
-            <p><a href="https://git-scm.com/downloads/win">Git for Windows</a><br>The defaults are fine.</p>
-            <p><a href="https://git-scm.com/downloads/mac">Git for macOS</a></p>
-          </li>
-          <li>
-            <p class="need-head">A GitHub account (optional).</p>
-            <p>Not needed for the app. You only need it if you use the plugin in Claude Code without the app (see <a href="#plugin">I already use Claude Code</a>), or for an online backup of your company.</p>
-            <p><a href="https://github.com/signup">Sign up for GitHub</a></p>
-          </li>
-          <li>
-            <p class="need-head">A Claude account, signed in.</p>
-            <p>Claude Code needs one. Sign in once after you install it.</p>
-            <p><a href="https://claude.ai/">Claude account</a></p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="step-b" id="download">
-        <h3>Use the app <span class="chip chip-early">RECOMMENDED</span></h3>
-        <p>For macOS and Windows. Talk to your chief of staff, approve what waits on you and watch your departments work, in one window.</p>
-        <ol class="gs">
-          <li><strong>Get Claude Code and Git ready.</strong> See <a href="#need">What you need</a> above.</li>
-          <li><strong>Download the app.</strong> Pick your computer below.
-            <p class="mobile-line" id="mobile-line" hidden>Download it on your Mac or Windows PC.</p>
-            <div class="platforms" id="platforms">
-              <div class="card" id="card-mac">
-                <h3>macOS</h3>
-                <ul class="req">
-                  <li>Apple silicon, macOS 13 or later</li>
-                  <li>GitHub CLI (<code>gh</code>), signed in, for in-app updates (optional)</li>
-                </ul>
-                <div class="btn-row"><a class="btn btn-primary" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for macOS</a></div>
-                <p class="note">On the release page, pick the .dmg file.</p>
-                <p class="first-run"><strong>First open:</strong> macOS blocks the first open because the app is not notarized by Apple yet. When macOS says "Not Opened", click Done. Then open System Settings &gt; Privacy &amp; Security, scroll to Security and click Open Anyway next to "CEO of Agents". From then on it opens normally.</p>
-              </div>
-              <div class="card" id="card-win">
-                <h3>Windows <span class="chip chip-early">EARLY</span></h3>
-                <p class="early">Early version: not signed yet, and tested less than the macOS app. In-app updates are not available on Windows yet.</p>
-                <ul class="req">
-                  <li>Windows 10 or 11</li>
-                </ul>
-                <div class="btn-row"><a class="btn btn-secondary" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for Windows (early)</a></div>
-                <p class="note">On the release page, pick the Setup .exe file.</p>
-                <p class="first-run"><strong>First run:</strong> Windows may show a blue window that says "Windows protected your PC" (SmartScreen). Click More info, then Run anyway. It installs for your user only, no administrator rights needed.</p>
-              </div>
-            </div>
-          </li>
-          <li><strong>Open it the first time.</strong> The app is not signed yet, so your computer warns you once. Follow the steps on your card.</li>
-          <li><strong>Let the app finish getting ready.</strong> It checks that Claude Code and Git are ready, then offers to install the ceo-of-agents plugin for you.</li>
-          <li><strong>Create your org.</strong> Answer a short guided setup about your company. The app builds your hq, then you start talking to your chief of staff.</li>
-        </ol>
-      </div>
-
-      <div class="step-b" id="plugin">
-        <h3>I already use Claude Code</h3>
-        <p>Works in the Claude Code terminal, desktop app or IDE extension, on any computer where Claude Code runs.</p>
-        <div class="card">
-          <h4>Install</h4>
-          <p>Open an empty folder for your hq in Claude Code and run these one at a time:</p>
-          <div class="cmd"><pre tabindex="0"><code>/plugin marketplace add ceo-of-agents/ceo-of-agents-core</code></pre><button class="copy" type="button" hidden data-copy="/plugin marketplace add ceo-of-agents/ceo-of-agents-core" aria-label="Copy command: /plugin marketplace add ceo-of-agents/ceo-of-agents-core">Copy</button></div>
-          <div class="cmd"><pre tabindex="0"><code>/plugin install ceo-of-agents@ceo-of-agents</code></pre><button class="copy" type="button" hidden data-copy="/plugin install ceo-of-agents@ceo-of-agents" aria-label="Copy command: /plugin install ceo-of-agents@ceo-of-agents">Copy</button></div>
-          <p class="caption-small">When asked where to install, pick project scope.</p>
-          <h4 class="card-split">Set up your org</h4>
-          <div class="cmd"><pre tabindex="0"><code>/ceo-of-agents:init-fleet</code></pre><button class="copy" type="button" hidden data-copy="/ceo-of-agents:init-fleet" aria-label="Copy command: /ceo-of-agents:init-fleet">Copy</button></div>
-          <p>Starts a short guided setup: a few questions about your company, then it creates your hq, your chief of staff and your departments in this folder.</p>
-          <p><a href="https://github.com/ceo-of-agents/ceo-of-agents-core#3-install">Full install guide</a></p>
-        </div>
-        <p class="note">Not on macOS or Windows? <a href="#plugin">Use the plugin</a>: it works wherever Claude Code runs.</p>
-      </div>
-
-      <div class="step-b" id="second-brain">
-        <h3>What if I already have a second brain?</h3>
-        <p><strong>You've basically built your org already, you just didn't know it.</strong> You keep everything: your notes, your CLAUDE.md files and your own agents stay where they are, nothing is moved or copied, and your company lives in its own folder next to them. With the plugin in Claude Code, bring your own agents or skills in at setup, by name, and they work as they are; point your chief of staff to a note whenever you need it.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing on-ink" aria-labelledby="h-close">
-    <div class="wrap">
-      <div class="hero-grid">
+    <section class="sec" id="get">
+      <h2><span class="rm" aria-hidden="true"></span>Get it</h2>
+      <div class="getgrid">
         <div>
-          <h2 class="tagline" id="h-close">You're the CEO.
-            <span>Your agents are the company.</span></h2>
-          <div class="btn-row">
-            <a class="btn btn-primary" data-dl href="#download">Download the app</a>
-            <a class="btn btn-secondary" href="#plugin">Install the Claude Code plugin</a>
+          <div class="cards" data-osgroup>
+            <div class="card" data-os="mac"><a class="btn" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for macOS</a><p class="note">macOS 13 or later, Apple silicon.</p></div>
+            <div class="card" data-os="win"><a class="btn" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for Windows</a><p class="note">Windows 10 or 11. Early version.</p></div>
           </div>
+          <p class="helper">Pick the .dmg or the Setup .exe.</p>
         </div>
-        <div class="hero-tree">
-<svg class="tree" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="Diagram: you, then your chief of staff, then three departments; their work lands as commits on your hq.">
-<line class="t-hq t-line" pathLength="1" style="--dur:600ms" x1="20" y1="288" x2="540" y2="288"/>
-<path class="t-con t-line" pathLength="1" style="--d:60ms;--dur:200ms" d="M280 54V96"/>
-<path class="t-con t-line" pathLength="1" style="--d:200ms;--dur:400ms" d="M280 140V162H100V186M280 140V186M280 140V162H460V186"/>
-<path class="t-con t-line" pathLength="1" style="--d:700ms;--dur:200ms" d="M100 226V279M280 226V279M460 226V279"/>
-<g class="t-node"><rect x="230" y="10" width="100" height="44" rx="22" fill="#A78BFA"/><text x="280" y="38" text-anchor="middle" fill="#0F172A">You</text></g>
-<g class="t-node" style="--d:80ms"><rect x="190" y="96" width="180" height="44" rx="22" fill="#2DD4BF"/><text x="280" y="124" text-anchor="middle" fill="#0F172A">Chief of staff</text></g>
-<g class="t-node" style="--d:500ms"><rect class="t-pill" x="35" y="186" width="130" height="40" rx="8"/><text x="100" y="211" text-anchor="middle" fill="#F8FAFC">Engineering</text></g>
-<g class="t-node" style="--d:540ms"><rect class="t-pill" x="215" y="186" width="130" height="40" rx="8"/><text x="280" y="211" text-anchor="middle" fill="#F8FAFC">Design</text></g>
-<g class="t-node" style="--d:580ms"><rect class="t-pill" x="395" y="186" width="130" height="40" rx="8"/><text x="460" y="211" text-anchor="middle" fill="#F8FAFC">Growth</text></g>
-<circle class="t-ring t-node" style="--d:800ms" cx="100" cy="288" r="9"/>
-<circle class="t-ring t-node" style="--d:840ms" cx="280" cy="288" r="9"/>
-<circle class="t-ring t-node" style="--d:880ms" cx="460" cy="288" r="9"/>
-</svg>
+        <div class="media" data-side="1">
+          <figure class="scene"><div class="plate"><img class="still" src="assets/media/hero-1800.webp" width="1442" height="902" alt="Animation: the app's org list with three orgs; a click switches from one org to another." loading="lazy"></div><figcaption>Several orgs, one app. Each keeps its own repo.</figcaption></figure>
         </div>
       </div>
-    </div>
-  </section>
+
+      <div class="plug" id="get-plugin">
+        <p class="lbl">In Claude Code? Install the plugin:</p>
+        <div class="cmd"><code>/plugin marketplace add ceo-of-agents/ceo-of-agents-core</code><button class="cp" type="button" aria-label="Copy command">Copy</button></div>
+        <div class="cmd"><code>/plugin install ceo-of-agents@ceo-of-agents</code><button class="cp" type="button" aria-label="Copy command">Copy</button></div>
+        <div class="cmd"><code>/ceo-of-agents:init-fleet</code><button class="cp" type="button" aria-label="Copy command">Copy</button></div>
+        <p class="note">Pick project scope when asked.</p>
+        <p class="note" style="margin-top:6px">Both need Claude Code installed.</p>
+        <span class="sr" id="live" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </div>
 </main>
 
-<footer class="site-footer">
+<footer>
   <div class="wrap">
-    <a class="lockup" href="./"><img src="assets/logo-lockup.svg" alt="ceo-of-agents" width="182" height="48"></a>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="https://github.com/ceo-of-agents/ceo-of-agents-core">Plugin</a>
-      <a href="https://github.com/ceo-of-agents/ceo-of-agents-desktop">Desktop app</a>
-      <a href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases">Releases</a>
-      <a href="https://github.com/ceo-of-agents/ceo-of-agents-core/blob/main/LICENSE">Licence (MIT)</a>
-      <a href="https://github.com/ceo-of-agents">GitHub</a>
-    </nav>
-    <p class="note">ceo-of-agents is an independent open-source project. It is not made by, affiliated with or endorsed by Anthropic. Claude Code is a product of Anthropic.</p>
+    <div class="fwrap">
+      <div class="logo"><img src="assets/logo-mark.svg" width="48" height="48" alt="" loading="lazy"><span class="word">ceo-of-agents</span></div>
+      <div class="dls" data-osgroup>
+        <a class="btn" data-os="mac" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for macOS</a>
+        <a class="btn" data-os="win" href="https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest">Download for Windows</a>
+      </div>
+      <ul class="flinks">
+        <li><a href="https://github.com/ceo-of-agents">GitHub</a></li>
+        <li><a href="https://github.com/ceo-of-agents/ceo-of-agents-core/blob/main/LICENSE">MIT licence</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
-<div id="live" class="sr-only" aria-live="polite"></div>
 </body>
 </html>
