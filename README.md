@@ -18,7 +18,7 @@ The scenes under "How a day runs" and "Get it" are `figure.scene` blocks. Scenes
 
 ## Videos
 
-`assets/media/product-video.mp4` (1080p) is re-muxed with `-movflags +faststart`. `assets/media/product-video-720.mp4` is the mobile encode, served below 760 px:
+`assets/media/product-video.mp4` (1080p) already starts fast (moov first). `assets/media/product-video-720.mp4` is the mobile encode, served below 760 px:
 
 ```sh
 ffmpeg -i product-video.mp4 -vf scale=1280:-2 -c:v libx264 -preset slow -crf 29 -profile:v high -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart product-video-720.mp4
