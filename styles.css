@@ -28,7 +28,6 @@
   --draw: cubic-bezier(0.4, 0, 0.2, 1);
 
   --sec: 120px;
-  --veil: 48px;
   --ix: 56px; /* indent of the content beside the spine */
   --pad: 24px; /* side padding of the page */
 }
@@ -94,6 +93,8 @@ header, footer, .stage {
 }
 .aurora {
   position: absolute; inset: -20%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, rgba(15, 23, 42, 1) 60%);
+  mask-image: linear-gradient(to bottom, transparent 30%, rgba(15, 23, 42, 1) 60%);
   transform: translate(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -12px));
   transition: transform .6s var(--move);
 }
@@ -135,16 +136,8 @@ nav ul a:hover { text-decoration: underline; text-decoration-color: var(--teal);
 #hero { padding: 64px 0 64px; }
 .herocopy { position: relative; isolation: isolate; width: fit-content; max-width: 100%; }
 .herocopy::before {
-  content: ''; position: absolute; inset: calc(var(--veil) * -1); z-index: -1;
-  background: rgba(15, 23, 42, .80);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, rgba(15, 23, 42, 1) var(--veil), rgba(15, 23, 42, 1) calc(100% - var(--veil)), transparent),
-    linear-gradient(to bottom, transparent, rgba(15, 23, 42, 1) var(--veil), rgba(15, 23, 42, 1) calc(100% - var(--veil)), transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent, rgba(15, 23, 42, 1) var(--veil), rgba(15, 23, 42, 1) calc(100% - var(--veil)), transparent),
-    linear-gradient(to bottom, transparent, rgba(15, 23, 42, 1) var(--veil), rgba(15, 23, 42, 1) calc(100% - var(--veil)), transparent);
-  mask-composite: intersect;
+  content: ''; position: absolute; inset: -120px -160px; z-index: -1;
+  background: radial-gradient(closest-side, rgba(15, 23, 42, .80) 55%, rgba(15, 23, 42, 0));
 }
 .anim .herocopy { animation: copyin .6s var(--appear) both; }
 @keyframes copyin { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -419,7 +412,7 @@ footer .btn { height: 44px; font-size: 15px; padding: 0 18px; }
 @media (min-width: 761px) and (max-width: 1099px) { #plate { padding: 40px 24px; } }
 
 @media (max-width: 760px) {
-  :root { --sec: 72px; --veil: 20px; --ix: 22px; --pad: 16px; }
+  :root { --sec: 72px; --ix: 22px; --pad: 16px; }
   nav li:nth-child(-n+3) { display: none; }
   nav ul { gap: 16px; font-size: 15px; }
   .logo { gap: 12px; }
@@ -427,6 +420,7 @@ footer .btn { height: 44px; font-size: 15px; padding: 0 18px; }
   #hero { padding: 40px 0 40px; }
   h1 { font-size: clamp(44px, 11vw, 52px); }
   .lead { font-size: 19px; }
+  .herocopy::before { inset: -64px -24px; }
   .dls { display: grid; grid-auto-flow: row; width: 100%; }
   .btn { width: 100%; }
   #plate { margin: 40px 0 0; padding: 28px 20px 12px 36px; transform: none !important; }
