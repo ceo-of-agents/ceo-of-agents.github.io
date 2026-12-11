@@ -344,7 +344,7 @@ h3 { margin: 10px 0 0; font: 650 clamp(24px, 2.4vw, 30px)/1.15 var(--sans); lett
   background: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 24px;
   font: 400 15px/1.7 var(--mono); color: var(--paper); overflow-wrap: anywhere;
 }
-.box ul { list-style: none; margin: 0; padding: 0; }
+.box ul, .box ol { list-style: none; margin: 0; padding: 0; }
 .box .in { padding-left: 20px; }
 .box .c { color: var(--muted); }
 .box .h { color: var(--teal); }
