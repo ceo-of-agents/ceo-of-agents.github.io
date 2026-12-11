@@ -424,8 +424,9 @@ footer .btn { height: 44px; font-size: 15px; padding: 0 18px; }
 
 @media (max-width: 760px) {
   :root { --sec: 72px; --ix: 22px; --pad: 16px; }
-  nav li:nth-child(-n+3) { display: none; }
-  nav ul { gap: 16px; font-size: 15px; }
+  nav li:nth-child(-n+2) { display: none; }
+  nav ul { gap: 8px; font-size: 15px; }
+  nav ul a { min-width: 44px; justify-content: center; }
   .logo { gap: 12px; }
   .floor, .drop { display: none; }
   #hero { padding: 40px 0 40px; }
