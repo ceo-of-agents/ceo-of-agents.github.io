@@ -64,6 +64,8 @@ html:not(.js) .top nav a[href="#dam"]{display:none}
 .live .you,.live .lab,.live .dam{will-change:translate,scale}
 .live.mob .hero{padding-top:92px}
 .live .hero{position:relative;z-index:3}
+.live.mob .hero{pointer-events:none}.live.mob .hero a,.live.mob .hero button{pointer-events:auto}
+.live .hero h1{pointer-events:none}
 /* veils: solid ink under reading text, feathered edge */
 .veil{background:var(--ink);box-shadow:0 0 18px 16px var(--ink)}
 /* labels */

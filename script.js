@@ -409,9 +409,9 @@ function ui(){
  hv=still?1:1-sm(.06,.13,p);
  if(!still){
   var hy=(1-hv)*-18;
-  if(desk){[l1,l2].forEach(function(e,ii){setS(e,'h'+ii,hv,hv>.01)});setS(bottom,'hb',hv,hv>.01);
+  if(desk){[l1,l2].forEach(function(e,ii){setS(e,'h'+ii,hv)});setS(bottom,'hb',hv,hv>.01);
    bottom.style.transform='translateX(-50%) translateY('+(-hy*-1).toFixed(1)+'px)'}
-  else{[$('.cast'),$('.hero h1'),bottom].forEach(function(e,ii){setS(e,'m'+ii,hv,hv>.01)})}
+  else{[$('.cast'),$('.hero h1'),bottom].forEach(function(e,ii){setS(e,'m'+ii,hv,ii===1?undefined:hv>.01)})}
   var cp=desk?1:0;
  }
  // captions
