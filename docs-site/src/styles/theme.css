@@ -1,0 +1,151 @@
+/*
+  Brand theme. Exactly eight colours:
+  ink #0F172A, surface #1E293B, line #334155, connector #64748B,
+  paper #F8FAFC, muted #94A3B8, teal #2DD4BF, violet #A78BFA.
+  No web fonts, no third-party requests.
+*/
+:root {
+  --sl-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --brand-ink: #0f172a;
+  --brand-surface: #1e293b;
+  --brand-line: #334155;
+  --brand-connector: #64748b;
+  --brand-paper: #f8fafc;
+  --brand-muted: #94a3b8;
+  --brand-teal: #2dd4bf;
+  --brand-violet: #a78bfa;
+}
+
+/* Dark: ink page, surface panels, line borders, paper text, teal accent. */
+:root[data-theme='dark'] {
+  --sl-color-white: var(--brand-paper);
+  --sl-color-gray-1: var(--brand-paper);
+  --sl-color-gray-2: var(--brand-paper);
+  --sl-color-gray-3: var(--brand-muted);
+  --sl-color-gray-4: var(--brand-connector);
+  --sl-color-gray-5: var(--brand-line);
+  --sl-color-gray-6: var(--brand-surface);
+  --sl-color-gray-7: var(--brand-surface);
+  --sl-color-black: var(--brand-ink);
+
+  --sl-color-accent-low: var(--brand-surface);
+  --sl-color-accent: var(--brand-teal);
+  --sl-color-accent-high: var(--brand-teal);
+
+  --sl-color-text: var(--brand-paper);
+  --sl-color-text-accent: var(--brand-teal);
+  --sl-color-text-invert: var(--brand-ink);
+  --sl-color-bg: var(--brand-ink);
+  --sl-color-bg-nav: var(--brand-surface);
+  --sl-color-bg-sidebar: var(--brand-surface);
+  --sl-color-bg-inline-code: var(--brand-surface);
+  --sl-color-bg-accent: var(--brand-teal);
+  --sl-color-hairline-light: var(--brand-line);
+  --sl-color-hairline: var(--brand-line);
+  --sl-color-hairline-shade: var(--brand-line);
+  --focus-color: var(--brand-teal);
+  --spine-marker-bg: var(--brand-teal);
+  --spine-marker-border: var(--brand-teal);
+  --spine-marker-text: var(--brand-ink);
+  --spine-rail: var(--brand-line);
+}
+
+/* Light: paper page, ink text, teal only as a fill, muted borders. */
+:root[data-theme='light'] {
+  --sl-color-white: var(--brand-ink);
+  --sl-color-gray-1: var(--brand-ink);
+  --sl-color-gray-2: var(--brand-ink);
+  --sl-color-gray-3: var(--brand-connector);
+  --sl-color-gray-4: var(--brand-connector);
+  --sl-color-gray-5: var(--brand-muted);
+  --sl-color-gray-6: var(--brand-paper);
+  --sl-color-gray-7: var(--brand-paper);
+  --sl-color-black: var(--brand-paper);
+
+  --sl-color-accent-low: var(--brand-teal);
+  --sl-color-accent: var(--brand-teal);
+  --sl-color-accent-high: var(--brand-ink);
+
+  --sl-color-text: var(--brand-ink);
+  --sl-color-text-accent: var(--brand-ink);
+  --sl-color-text-invert: var(--brand-ink);
+  --sl-color-bg: var(--brand-paper);
+  --sl-color-bg-nav: var(--brand-paper);
+  --sl-color-bg-sidebar: var(--brand-paper);
+  --sl-color-bg-inline-code: var(--brand-paper);
+  --sl-color-bg-accent: var(--brand-teal);
+  --sl-color-hairline-light: var(--brand-muted);
+  --sl-color-hairline: var(--brand-muted);
+  --sl-color-hairline-shade: var(--brand-muted);
+  --focus-color: var(--brand-ink);
+  --spine-marker-bg: var(--brand-teal);
+  --spine-marker-border: var(--brand-ink);
+  --spine-marker-text: var(--brand-ink);
+  --spine-rail: var(--brand-connector);
+}
+
+/* Visible keyboard focus, 2px, both modes. */
+:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+/* Current sidebar item: teal fill, ink text, both modes. */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  background-color: var(--brand-teal);
+  color: var(--brand-ink);
+}
+.sidebar-content a[aria-current='page']:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Light mode links: ink text with a teal underline. */
+:root[data-theme='light'] .sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--brand-teal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+:root[data-theme='light'] .sl-markdown-content a:not(:where(.not-content *)):hover {
+  background-color: var(--brand-teal);
+}
+
+/* Light mode: the logo mark is made for ink, so sit it on an ink tile. */
+:root[data-theme='light'] .site-title img {
+  background: var(--brand-ink);
+  border-radius: 6px;
+  padding: 3px;
+}
+
+/* Light mode inline code: outlined instead of filled. */
+:root[data-theme='light'] :not(pre) > code {
+  border: 1px solid var(--brand-muted);
+}
+
+/* Signature element: the Steps rail as a vertical spine with round markers. */
+.sl-steps {
+  --bullet-size: 1.75rem;
+}
+.sl-steps > li::before {
+  content: counter(steps-counter);
+  color: var(--spine-marker-text);
+  background-color: var(--spine-marker-bg);
+  box-shadow: none;
+  border: 2px solid var(--spine-marker-border);
+  box-sizing: border-box;
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: calc(var(--bullet-size) - 4px);
+}
+.sl-steps > li::after {
+  --guide-width: 2px;
+  background-color: var(--spine-rail);
+  border-radius: 1px;
+}
+.sl-steps > li {
+  padding-inline-start: calc(var(--bullet-size) + 1.25rem);
+}
