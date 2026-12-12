@@ -1,0 +1,80 @@
+name: Pages
+
+on:
+  pull_request:
+    paths:
+      - 'docs-site/**'
+      - '.github/workflows/pages.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+
+      - name: Build docs
+        working-directory: docs-site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble site
+        run: |
+          rm -rf _site
+          mkdir _site
+          shopt -s dotglob
+          for item in ./*; do
+            name="$(basename "$item")"
+            case "$name" in
+              .git|.github|docs-site|_site|README.md|_config.yml|.gitignore|LICENSE) continue ;;
+            esac
+            cp -R "$item" _site/
+          done
+          mkdir -p _site/docs
+          cp -R docs-site/dist/. _site/docs/
+          touch _site/.nojekyll
+
+      - name: Check site
+        run: |
+          test -f _site/index.html || { echo "missing _site/index.html"; exit 1; }
+          test -f _site/docs/index.html || { echo "missing _site/docs/index.html"; exit 1; }
+          test -f _site/docs/llms.txt || { echo "missing _site/docs/llms.txt"; exit 1; }
+          if grep -rIEl 'https?://(localhost|127\.0\.0\.1)' _site/docs; then
+            echo "localhost link found in _site/docs"
+            exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

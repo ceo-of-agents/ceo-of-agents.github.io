@@ -1,0 +1,2 @@
+# Keep the docs source out of the legacy Jekyll build; the Pages workflow publishes it.
+exclude: [docs-site, .github]

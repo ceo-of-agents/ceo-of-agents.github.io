@@ -32,6 +32,20 @@ Five recordings in `assets/media/`, each with a `-poster.webp`: `dispatch.mp4`, 
 ffmpeg -i in.mov -an -vf "scale=1442:902,fps=30" -c:v libx264 -preset slow -crf 26 -profile:v high -pix_fmt yuv420p -movflags +faststart scene-x.mp4
 ```
 
+## Docs (/docs)
+
+The documentation site lives in `docs-site/` (Astro Starlight) and is published at https://ceo-of-agents.github.io/docs/. The note above, "no build step, no package manager", applies to the landing page; the docs have their own build.
+
+Preview locally (opens http://localhost:4321/docs/):
+
+```sh
+cd docs-site && npm ci && npm run dev
+```
+
+Build with `npm run build` in `docs-site/` (output in `docs-site/dist/`).
+
+The workflow `.github/workflows/pages.yml` builds the docs, copies the landing files at the repo root into `_site/`, puts the docs build in `_site/docs/`, checks the result and deploys it to GitHub Pages from `main`. Pull requests only build and check. Publishing requires switching Pages to "GitHub Actions" in the repo settings (Settings, Pages, Source); until then Pages keeps building from the branch, and `_config.yml` keeps the docs source out of that build.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
