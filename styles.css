@@ -490,3 +490,7 @@ footer .btn { height: 44px; font-size: 15px; padding: 0 18px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+.first { margin-top: 14px; font-size: 16px; color: var(--text-2); }
+.first summary { cursor: pointer; color: var(--paper); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.first summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.first p { margin-top: 4px; }
