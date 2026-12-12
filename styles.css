@@ -432,7 +432,7 @@ footer .btn { height: 44px; font-size: 15px; padding: 0 18px; }
   #hero { padding: 40px 0 40px; }
   h1 { font-size: clamp(44px, 11vw, 52px); }
   .lead { font-size: 19px; }
-  .herocopy::before { inset: -64px -24px; }
+  .herocopy::before { inset: -64px -16px; }
   .dls { display: grid; grid-auto-flow: row; width: 100%; }
   .btn { width: 100%; }
   #plate { margin: 40px 0 0; padding: 28px 20px 12px 36px; transform: none !important; }
