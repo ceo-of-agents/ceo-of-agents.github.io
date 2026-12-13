@@ -570,7 +570,7 @@ init();
 })();
 /* ---------- in-page anchors: hand-written eased scroll (no library, no wheel smoothing). The scene reads scrollY every frame, so the camera and particles pass through every state on the way. ---------- */
 (function(){
- var HDR=64,GAP=32,anim=0,navA=$$('.top nav a[href^="#"]');
+ var HDR=64,GAP=32,anim=0;
  function absTop(e){return e.getBoundingClientRect().top+scrollY}
  function maxY(){return Math.max(0,D.documentElement.scrollHeight-innerHeight)}
  function headingOf(t){
@@ -609,18 +609,5 @@ init();
   var hash=a.getAttribute('href'),t=hash.length>1&&D.getElementById(hash.slice(1));
   if(!t)return;ev.preventDefault();go(t,hash);
  });
- /* active item in the nav: aria-current while the section is the one in view */
- var cur=null,ticking=0;
- function mark(){
-  ticking=0;
-  var y=scrollY+innerHeight*.4,dl=$('#download'),bt=$('#built'),gt=$('#get'),sc=scene.getBoundingClientRect(),dist=Math.max(1,scene.offsetHeight-innerHeight),pp=cl(-sc.top/dist,0,1),want=null;
-  if(y>=absTop(dl))want='#download';else if(y>=absTop(bt))want='#built';else if(y>=absTop(gt))want='#get';
-  else if(still?scrollY>innerHeight*.5:pp>=.3)want='#dam';
-  else if(!still&&pp>=.13)want='#how';
-  if(want===cur)return;cur=want;
-  navA.forEach(function(a){if(a.getAttribute('href')===want)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
- }
- function req(){if(!ticking){ticking=1;requestAnimationFrame(mark)}}
- addEventListener('scroll',req,{passive:true});addEventListener('resize',req);mark();
 })();
 })();
