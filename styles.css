@@ -98,8 +98,9 @@ main,footer{position:relative;z-index:2}
 .still.mob .dam{position:absolute}
 /* get + end */
 .get{padding:72px 0 0}
-.col{position:relative;margin-left:52px;margin-right:20px;max-width:760px;--sx:22px}
-.col.v{background:var(--ink);box-shadow:0 0 28px 28px var(--ink)}
+.col{position:relative;margin-left:var(--ml);margin-right:20px;max-width:760px;--ml:52px;--sx:22px}
+/* the feather stops 8px short of the particle spine (x = --sx), so the opaque columns never cover it at any width */
+.col.v{--fe:min(28px,calc((var(--ml) - var(--sx) - 8px)/2));background:var(--ink);box-shadow:0 0 var(--fe) var(--fe) var(--ink)}
 .get h2{font:800 clamp(30px,6vw,52px)/1.06 var(--sans);letter-spacing:-.03em;max-width:20ch}
 .lead{margin-top:20px;color:var(--muted);max-width:52ch}
 .rows{margin-top:44px;position:relative}
@@ -161,7 +162,7 @@ footer .fnote{flex-basis:100%;margin:2px 0 0;padding-top:16px;max-width:70ch;fon
 /* desktop */
 @media (min-width:900px){
  .top .in{padding:0 48px}
- .col{margin-left:150px;--sx:88px}
+ .col{--ml:150px;--sx:88px}
  .get h2{max-width:22ch}
  .row b{font-size:23px}.row span{font-size:19px}
  .ctas{display:flex;flex-wrap:wrap;gap:12px}
