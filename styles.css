@@ -4,6 +4,8 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--ink)}
 body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.55 var(--sans);overflow-x:clip}
+/* a trackpad rubber-band at the page end would show the fixed background layers below the footer; fine pointers only, so touch pull-to-refresh is untouched */
+@media (hover:hover) and (pointer:fine){html,body{overscroll-behavior-y:none}}
 h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
 a{color:inherit}
@@ -178,9 +180,10 @@ footer .fnote{flex-basis:100%;margin:2px 0 0;padding-top:16px;max-width:70ch;fon
 .desk .bottom,.mob .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;width:min(980px,calc(100% - 96px));text-align:center;z-index:3}
 .mob .bottom{bottom:10px;width:calc(100% - 40px)}
 .desk .bottom .sub{font-size:19px;margin:0 auto;max-width:64ch}
-.mob .bottom .sub{font-size:16px;line-height:1.4;margin:0 auto;max-width:64ch}
+.mob .bottom .sub{display:none}
 .desk .bottom .ctas{justify-content:center;margin-top:16px}
-.mob .bottom .ctas{margin-top:12px;gap:8px}
+.mob .bottom .ctas{margin-top:0;gap:8px}
+.mob.tight .bottom .ctas{grid-template-columns:1fr 1fr}.mob.tight .bottom .btn.t{grid-column:1/-1}.mob.tight .bottom .btn{min-height:44px;padding:0 10px;font-size:15px}
 .desk .bottom .note{margin-top:10px}
 .mob .bottom .note{margin-top:8px;line-height:1.4}
 .mob .bottom .guide{margin-top:0}
