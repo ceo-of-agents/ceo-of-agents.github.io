@@ -4,6 +4,8 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--ink)}
 body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.55 var(--sans);overflow-x:clip}
+/* a trackpad rubber-band at the page end would show the fixed background layers below the footer; fine pointers only, so touch pull-to-refresh is untouched */
+@media (hover:hover) and (pointer:fine){html,body{overscroll-behavior-y:none}}
 h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
 a{color:inherit}
