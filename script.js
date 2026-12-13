@@ -128,10 +128,20 @@ function layout(){
   var h1p=cl(vw*.076,28,32);
   stage.style.setProperty('--h1',h1p+'px');stage.style.setProperty('--tw',(vw-2*padX)+'px');
   l1.style.left=padX+'px';l1.style.right='auto';l2.style.right=padX+'px';l2.style.left='auto';l2.style.maxWidth=(vw-2*padX)+'px';
-  var ym=youMetrics(yf),l1Top=64+8,l1h=l1.offsetHeight,youTop=l1Top+l1h+8-ym.capOff;
-  you.style.fontSize=yf+'px';you.style.top=youTop+'px';
-  l2Top=youTop+ym.baseOff+4;l2h=l2.offsetHeight;
-  l1.style.top=l1Top+'px';l2.style.top=l2Top+'px';
+  var l1Top=64+8,l1h=l1.offsetHeight,ym,youTop,need=Math.max(170,.45*vw),sp,it;
+  l2h=l2.offsetHeight;l1.style.top=l1Top+'px';
+  /* place the You glyph and the headline under it for the current glyph size yf */
+  var pos=function(){ym=youMetrics(yf);youTop=l1Top+l1h+8-ym.capOff;you.style.fontSize=yf+'px';you.style.top=youTop+'px';l2Top=youTop+ym.baseOff+4;l2.style.top=l2Top+'px'};
+  /* room left for the tree: from just under the headline (hub) to just above the bottom block (line) */
+  var spn=function(){return bottom.getBoundingClientRect().top-cbox.getBoundingClientRect().top-26-(l2Top+l2h+6+22)};
+  root.classList.remove('tight');pos();sp=spn();
+  /* too little room: shrink the You glyph down to 64px, then put the two download buttons side by side */
+  for(it=0;it<6&&sp<need;it++){
+   if(yf>64){yf=Math.max(64,yf-(need-sp)/.72);pos()}
+   else if(!root.classList.contains('tight'))root.classList.add('tight');
+   else break;
+   sp=spn();
+  }
   stage.style.minHeight='';
   if(still){
    var dl0=vw/2+22+8;dam.style.left=dl0+'px';dam.style.width=(vw-dl0-16)+'px';
@@ -182,7 +192,7 @@ function layout(){
   SP.x=ph?22:88;SP.y0=72;SP.y1=H+10;
   // labels
   var ot=ph?0:cbRect.top;
-  labC.style.right=(W-(hx-hubR-16-(ph?16:0)))+'px';labC.style.left='auto';labC.style.top=(hy-8+ot)+'px';
+  labC.style.right=(W-(hx-hubR-16-(ph?16:0)))+'px';labC.style.left='auto';labC.style.top=((ph?Math.min(hy-8,dy-dr-37):hy-8)+ot)+'px'; /* phone: lift the chief-of-staff label if the odd department labels would reach it */
   for(k=0;k<4;k++){
    if(ph){
     var dxk=L.dept[k][0];
