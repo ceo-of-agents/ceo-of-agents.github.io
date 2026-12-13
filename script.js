@@ -205,7 +205,7 @@ function layout(){
  function vr(e,pad,h){var q=e.getBoundingClientRect();if(!q.width)return;VR.push({x0:q.left-cbRect.left-pad,y0:q.top-cbRect.top-pad,x1:q.right-cbRect.left+pad,y1:q.bottom-cbRect.top+pad,h:h,a:1})}
  function tr(e,z,pad,lo,hi,lab){var q=e.getBoundingClientRect();if(!q.width)return;var t={el:e,z:z,pad:pad,lo:lo,hi:hi,lab:lab,cx:q.left-cbRect.left+q.width/2,cy:q.top-cbRect.top+q.height/2,hw:q.width/2,hh:q.height/2,o:0,sc:1,vi:-1};if(pad>=0){t.vi=VR.length;VR.push({x0:0,y0:0,x1:0,y1:0,h:0,a:1})}TR.push(t)}
  vr(l1,ph?10:14,1);vr(l2,ph?10:14,1);vr(bottom,ph?10:14,1);vr(capA,ph?10:14,0);capVi=VR.length-1;capVy=[VR[capVi].y0,VR[capVi].y1];tr(dam,0,ph?8:16,1,ph?1:1.3,0);
- for(k=0;k<4;k++)tr(labD[k],L.dz[k],ph?0:6,1,1.5,1);tr(labC,0,ph?0:6,1,1.5,1);tr(labR,0,ph?-1:6,1,1.5,1);
+ for(k=0;k<4;k++)tr(labD[k],L.dz[k],ph?(k%2?-1:0):6,1,1.5,1); /* phone: the odd labels sit on the incoming branch, so they keep only their own text halo and no veil (as labR) */tr(labC,0,ph?0:6,1,1.5,1);tr(labR,0,ph?-1:6,1,1.5,1);
  tr(you,0,-1,.2,4,0);TR[TR.length-1].ni=1;
  camFx=camAx=W/2;camFy=camAy=H/2;camBack=0;camX=camY=0;cY=1;sY=0;cP=1;sP=0;Fm=0;trackAll();
  _s=90210;build();
@@ -263,7 +263,7 @@ function trackAll(){
  for(var a=0;a<TR.length;a++){var t=TR[a],cb=camBack;if(t.ni)camBack-=introBack;proj(t.cx,t.cy,t.z);camBack=cb;if(ss<=0)continue;
   var sc=cl(ss,t.lo,t.hi);t.sx=sx;t.sy=sy;t.sc=sc;
   t.el.style.translate=(sx-t.cx).toFixed(1)+'px '+(sy-t.cy).toFixed(1)+'px';t.el.style.scale=sc.toFixed(3);
-  if(t.vi>=0){var r=VR[t.vi];r.x0=sx-t.hw*sc-t.pad;r.x1=sx+t.hw*sc+t.pad;r.y0=sy-t.hh*sc-t.pad;r.y1=sy+t.hh*sc+t.pad;r.a=(1-sm(0,.12,Fm))*(t.el===dam?damA:1)}}
+  if(t.vi>=0){var r=VR[t.vi];r.x0=sx-t.hw*sc-t.pad;r.x1=sx+t.hw*sc+t.pad;r.y0=sy-t.hh*sc-t.pad;r.y1=sy+t.hh*sc+t.pad;r.a=(1-sm(0,.12,Fm))*(t.lab?(still?1:t.o):t.el===dam?damA:1)}}
 }
 function step(t){
  cY=Math.cos(yaw);sY=Math.sin(yaw);cP=Math.cos(pit);sP=Math.sin(pit);
@@ -431,7 +431,7 @@ function ui(){
   var wa=win(.13,.17,.27,.31),wb=win(.33,.38,.47,.51),wd=win(.79,.83,.95,.99),wdam=win(.3,.35,.66,.70);
   var ps=function(e,key,w,d){setS(e,key,w,w>.01);e.style.pointerEvents=w>.5?'auto':'none';if(w>.2&&d.t0<0&&d)startDec(d,0)};
   ps(capA,'ca',wa,capA._d);ps(capB,'cb',wb,capB._d);ps(capD,'cd',wd,capD._d);
-  damA=cl(wdam*2,0,1);if(capVi>=0&&!VR[capVi].h)VR[capVi].a=cl(wa*2,0,1);
+  damA=wdam;if(capVi>=0&&!VR[capVi].h)VR[capVi].a=wa;
   setS(dam,'dam',wdam);dam.style.pointerEvents=wdam>.6?'auto':'none';
   if(wdam>.3&&dam._d.t0<0)startDec(dam._d,100,900);
   labR.classList.toggle('on',released&&R>.92&&Fm<.02);
