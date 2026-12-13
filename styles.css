@@ -23,11 +23,9 @@ main,footer{position:relative;z-index:2}
 .brand svg{width:40px;height:40px;flex:none;display:block}
 .top nav{display:flex;gap:22px;font-size:15px}
 .top nav a{color:var(--muted);text-decoration:none;padding:12px 0}
-.top nav a[href^="#"]{display:none}
-.mob .brand{min-height:44px}.mob .top nav{gap:8px}.mob .top nav a{padding:12px 8px}
+.top nav{align-items:center}.top nav a.gh{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0}.top nav a.gh svg{width:24px;height:24px;display:block}
+.mob .brand{min-height:44px}.mob .top nav{gap:8px}.mob .top nav a{padding:12px 8px;min-height:44px;box-sizing:border-box}.mob .top nav a.gh{padding:0}
 .top nav a:hover{color:var(--paper)}
-html:not(.js) .top nav a[href="#dam"]{display:none}
-.top nav a[aria-current]{color:var(--paper);text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:8px}
 /* scene: mobile / static default */
 .scene{position:relative}
 .stage{position:relative;overflow:hidden;min-height:100svh}
@@ -153,7 +151,8 @@ html:not(.live) .row.cos::before{left:-37px;top:8px;width:16px;height:16px;borde
 .end .big{font:800 clamp(40px,10vw,96px)/1 var(--sans);letter-spacing:-.04em;color:var(--violet)}
 .end .sig{margin-top:18px;font:800 clamp(20px,3.6vw,30px)/1.25 var(--sans);letter-spacing:-.02em}
 .end .sig span{color:var(--teal);display:block}
-footer{border-top:1px solid var(--line);background:var(--ink);padding:28px 0 36px;color:var(--muted);font-size:15px}
+/* the shadow continues the footer colour below the page, so a rubber-band overscroll never shows the fixed background layers; shadows add no scroll height */
+footer{box-shadow:0 50vh 0 50vh var(--ink);border-top:1px solid var(--line);background:var(--ink);padding:28px 0 36px;color:var(--muted);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;padding:0 20px;max-width:1440px;margin:0 auto}
 footer .ctas{display:flex;flex-wrap:wrap;gap:10px}footer .btn{min-height:44px;font-size:15px}
 footer .fnote{flex-basis:100%;margin:2px 0 0;padding-top:16px;max-width:70ch;font-size:14px;line-height:1.5;color:var(--muted)}
@@ -162,7 +161,6 @@ footer .fnote{flex-basis:100%;margin:2px 0 0;padding-top:16px;max-width:70ch;fon
 /* desktop */
 @media (min-width:900px){
  .top .in{padding:0 48px}
- .top nav a[href^="#"]{display:inline}
  .col{margin-left:150px;--sx:88px}
  .get h2{max-width:22ch}
  .row b{font-size:23px}.row span{font-size:19px}
