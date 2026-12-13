@@ -42,7 +42,7 @@ var mx=0,my=0,tmx=0,tmy=0;
 /* chief of staff light: hubK = on/off envelope, hubA = glow gain (heartbeat), hubF = flare 0..1, hubPv = heartbeat 0..1 */
 var hubK=0,hubA=1,hubF=0,hubPv=0,hubPh=0,maxPS=1024;
 var UTC=1.8,UTL=3,UTA=1,UORD=[1,3,0,2,3,1,2,0];
-var VR=[],hv=1,released=false,relT0=-1,S=0,R=0,Rc=0,p=0,mm=0,dis=1,fl=0,clk=0,clkY=0,T=0,gl=null,ctx2=null;
+var VR=[],damA=1,hv=1,released=false,relT0=-1,S=0,R=0,Rc=0,p=0,mm=0,dis=1,fl=0,clk=0,clkY=0,T=0,gl=null,ctx2=null;
 function build(){
  var m=desk?1:0;
  var c={dust:m?1400:140,line:m?560:150,ring:m?64:22,dept:m?300:60,br:m?95:28,drop:m?34:12,hub:m?340:110,trunk:m?130:34,cd:m?70:20,you:m?1300:260,st:m?340:56,pile:m?340:80,halo:2,hg:3,un:6};
@@ -263,7 +263,7 @@ function trackAll(){
  for(var a=0;a<TR.length;a++){var t=TR[a],cb=camBack;if(t.ni)camBack-=introBack;proj(t.cx,t.cy,t.z);camBack=cb;if(ss<=0)continue;
   var sc=cl(ss,t.lo,t.hi);t.sx=sx;t.sy=sy;t.sc=sc;
   t.el.style.translate=(sx-t.cx).toFixed(1)+'px '+(sy-t.cy).toFixed(1)+'px';t.el.style.scale=sc.toFixed(3);
-  if(t.vi>=0){var r=VR[t.vi];r.x0=sx-t.hw*sc-t.pad;r.x1=sx+t.hw*sc+t.pad;r.y0=sy-t.hh*sc-t.pad;r.y1=sy+t.hh*sc+t.pad;r.a=1-sm(0,.12,Fm)}}
+  if(t.vi>=0){var r=VR[t.vi];r.x0=sx-t.hw*sc-t.pad;r.x1=sx+t.hw*sc+t.pad;r.y0=sy-t.hh*sc-t.pad;r.y1=sy+t.hh*sc+t.pad;r.a=(1-sm(0,.12,Fm))*(t.el===dam?damA:1)}}
 }
 function step(t){
  cY=Math.cos(yaw);sY=Math.sin(yaw);cP=Math.cos(pit);sP=Math.sin(pit);
@@ -431,6 +431,7 @@ function ui(){
   var wa=win(.13,.17,.27,.31),wb=win(.33,.38,.47,.51),wd=win(.79,.83,.95,.99),wdam=win(.3,.35,.66,.70);
   var ps=function(e,key,w,d){setS(e,key,w,w>.01);e.style.pointerEvents=w>.5?'auto':'none';if(w>.2&&d.t0<0&&d)startDec(d,0)};
   ps(capA,'ca',wa,capA._d);ps(capB,'cb',wb,capB._d);ps(capD,'cd',wd,capD._d);
+  damA=cl(wdam*2,0,1);if(capVi>=0&&!VR[capVi].h)VR[capVi].a=cl(wa*2,0,1);
   setS(dam,'dam',wdam);dam.style.pointerEvents=wdam>.6?'auto':'none';
   if(wdam>.3&&dam._d.t0<0)startDec(dam._d,100,900);
   labR.classList.toggle('on',released&&R>.92&&Fm<.02);
