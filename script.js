@@ -514,10 +514,13 @@ function frameState(now,dt){
  if(mm>0.001||true){readRows();for(var k=0;k<5;k++)ringYs[k]=ringYs[k]?ringYs[k]+(rowY[k]-ringYs[k])*.2:rowY[k]}
 }
 /* ---------- loop ---------- */
-var raf=0,lastT=0,running=false,lastSY=-1,skipN=0;
+var raf=0,lastT=0,running=false,lastSY=-1,skipN=0,foot=$('footer'),clipPrev=['',''];
+/* the fixed layers end at the footer's top edge, so a rubber-band overscroll below the footer shows only the page colour (iOS does not paint the footer's own shadow or background outside the document) */
+function clipFx(){if(still)return;var ft=foot.getBoundingClientRect().top;[cv,glow].forEach(function(e,i){var c=ft<innerHeight?'inset(0 0 '+Math.max(0,e.getBoundingClientRect().bottom-ft).toFixed(1)+'px 0)':'';if(c!==clipPrev[i]){clipPrev[i]=c;e.style.clipPath=c}})}
 function loop(now){
  if(D.hidden){running=false;raf=0;return}
  raf=requestAnimationFrame(loop);
+ clipFx();
  /* past the pinned scene and not scrolling: render at a quarter rate */
  if(p>=.999&&scrollY===lastSY&&T>6&&(++skipN%4))return;
  lastSY=scrollY;
@@ -547,6 +550,7 @@ function init(){
  }else{
   start();
  }
+ addEventListener('scroll',clipFx,{passive:true});
  okb.addEventListener('click',function(){release(performance.now());if(still){frameState(performance.now(),0);step(0);render();labR.classList.add('on')}});
  okb.addEventListener('focus',function(){if(still||p>.34)return;var top=scene.getBoundingClientRect().top+scrollY,dist=scene.offsetHeight-innerHeight;scrollTo(0,top+dist*.45)});
  addEventListener('pointermove',function(ev){if(ev.pointerType==='touch')return;tmx=(ev.clientX/innerWidth-.5)*2;tmy=(ev.clientY/innerHeight-.5)*2},{passive:true});

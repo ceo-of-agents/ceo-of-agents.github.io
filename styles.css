@@ -152,8 +152,7 @@ html:not(.live) .row.cos::before{left:-37px;top:8px;width:16px;height:16px;borde
 .end .big{font:800 clamp(40px,10vw,96px)/1 var(--sans);letter-spacing:-.04em;color:var(--violet)}
 .end .sig{margin-top:18px;font:800 clamp(20px,3.6vw,30px)/1.25 var(--sans);letter-spacing:-.02em}
 .end .sig span{color:var(--teal);display:block}
-/* the shadow continues the footer colour below the page, so a rubber-band overscroll never shows the fixed background layers; shadows add no scroll height */
-footer{box-shadow:0 50vh 0 50vh var(--ink);border-top:1px solid var(--line);background:var(--ink);padding:28px 0 36px;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);background:var(--ink);padding:28px 0 36px;color:var(--muted);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;padding:0 20px;max-width:1440px;margin:0 auto}
 footer .ctas{display:flex;flex-wrap:wrap;gap:10px}footer .btn{min-height:44px;font-size:15px}
 footer .fnote{flex-basis:100%;margin:2px 0 0;padding-top:16px;max-width:70ch;font-size:14px;line-height:1.5;color:var(--muted)}
