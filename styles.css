@@ -156,6 +156,7 @@ html:not(.live) .row.cos::before{left:-37px;top:8px;width:16px;height:16px;borde
 footer{border-top:1px solid var(--line);background:var(--ink);padding:28px 0 36px;color:var(--muted);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;padding:0 20px;max-width:1440px;margin:0 auto}
 footer .ctas{display:flex;flex-wrap:wrap;gap:10px}footer .btn{min-height:44px;font-size:15px}
+footer .fnote{flex-basis:100%;margin:2px 0 0;padding-top:16px;max-width:70ch;font-size:14px;line-height:1.5;color:var(--muted)}
 .flinks{display:flex;gap:22px;margin-left:auto}.flinks a{color:var(--muted);text-decoration:none;padding:12px 0;display:inline-block}.flinks a:hover{color:var(--paper)}
 .lbl{margin-top:30px;color:var(--muted)}
 /* desktop */
