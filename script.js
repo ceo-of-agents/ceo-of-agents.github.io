@@ -15,7 +15,7 @@ function hasName(r,n){return(r.assets||[]).some(function(a){return a&&a.name===n
 function latestRelease(rs){for(var i=0;i<rs.length;i++)if(rs[i]&&!rs[i].draft&&!rs[i].prerelease)return rs[i];return null}
 function siteName(rs,k){var r=latestRelease(rs);return r&&hasName(r,SITE[k])?SITE[k]:null}
 function totalDownloads(rs){var t=0;rs.forEach(function(r){if(!r||r.draft)return;(r.assets||[]).forEach(function(a){if(a&&/\.(dmg|exe)$/.test(a.name)&&a.download_count>0)t+=a.download_count})});return t}
-function countText(n){return n.toLocaleString('en-US')+(n===1?' download':' downloads')}
+function countText(n){return n===1?'1 app download, all versions':n.toLocaleString('en-US')+' app downloads, all versions'}
 function applyReleases(rs){
  $$('a[data-asset]').forEach(function(a){var n=siteName(rs,a.getAttribute('data-asset'));if(n)a.href=DL+n});
  var n=totalDownloads(rs),el=$('#dlcount');
