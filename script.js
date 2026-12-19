@@ -9,6 +9,29 @@ function sm(a,b,v){var t=cl((v-a)/(b-a),0,1);return t*t*(3-2*t)}
 function lerp(a,b,t){return a+(b-a)*t}
 /* copy buttons */
 $$('.copy').forEach(function(x){x.hidden=false;x.addEventListener('click',function(){var t=x.previousElementSibling.textContent;var done=function(){x.textContent='Copied';setTimeout(function(){x.textContent='Copy'},1500)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,done)}else{done()}})});
+/* download links and count, from the public releases list */
+var REL='https://api.github.com/repos/ceo-of-agents/ceo-of-agents-desktop/releases?per_page=100',DL='https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest/download/',SITE={mac:'ceo-of-agents-mac-arm64-site.dmg',windows:'ceo-of-agents-site-Setup.exe'};
+function hasName(r,n){return(r.assets||[]).some(function(a){return a&&a.name===n})}
+function latestRelease(rs){for(var i=0;i<rs.length;i++)if(rs[i]&&!rs[i].draft&&!rs[i].prerelease)return rs[i];return null}
+function siteName(rs,k){var r=latestRelease(rs);return r&&hasName(r,SITE[k])?SITE[k]:null}
+function totalDownloads(rs){var t=0;rs.forEach(function(r){if(!r||r.draft)return;(r.assets||[]).forEach(function(a){if(a&&/\.(dmg|exe)$/.test(a.name)&&a.download_count>0)t+=a.download_count})});return t}
+function countText(n){return n===1?'1 app download, all versions':n.toLocaleString('en-US')+' app downloads, all versions'}
+function applyReleases(rs){
+ $$('a[data-asset]').forEach(function(a){var n=siteName(rs,a.getAttribute('data-asset'));if(n)a.href=DL+n});
+ var n=totalDownloads(rs),el=$('#dlcount');
+ if(el&&n>0){el.textContent=countText(n);el.hidden=false}
+}
+function loadReleases(){
+ var KEY='coa-releases',c;
+ try{c=JSON.parse(sessionStorage.getItem(KEY));if(c&&Date.now()-c.t<6e5&&Array.isArray(c.d)){applyReleases(c.d);return}}catch(e){}
+ if(!window.fetch)return;
+ fetch(REL,{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  if(!Array.isArray(d))throw 0;
+  try{sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d.map(function(r){return{draft:r.draft,prerelease:r.prerelease,assets:(r.assets||[]).map(function(a){return{name:a.name,download_count:a.download_count}})}})}))}catch(e){}
+  applyReleases(d);
+ }).catch(function(){});
+}
+try{loadReleases()}catch(e){}
 var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(still)root.classList.add('still');
 var cv=$('#gl'),scene=$('#scene'),stage=$('#stage'),cbox=$('#chartbox'),you=$('#youT'),bottom=$('#bottom'),l1=$('#l1'),l2=$('#l2'),dam=$('#dam'),okb=$('#ok'),glow=$('#glow'),
