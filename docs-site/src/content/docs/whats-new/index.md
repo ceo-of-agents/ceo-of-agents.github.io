@@ -1,9 +1,9 @@
 ---
 title: "What's new"
-description: Recent changes to the ceo-of-agents plugin and desktop app, with links to the full history.
+description: All changes to the ceo-of-agents plugin and desktop app, with links to the full history.
 ---
 
-Recent changes; full history: [plugin changelog](https://github.com/ceo-of-agents/ceo-of-agents-core/blob/main/CHANGELOG.md) and [app releases](https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases).
+All changes since the first versions; full history: [plugin changelog](https://github.com/ceo-of-agents/ceo-of-agents-core/blob/main/CHANGELOG.md) and [app releases](https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases).
 
 ## Plugin
 
@@ -25,6 +25,48 @@ Recent changes; full history: [plugin changelog](https://github.com/ceo-of-agent
 - **0.36.0** (2026-12-05): department looks (icon, colour, picture) are kept in `company/looks.yaml`.
 - **0.35.0** (2026-12-05): breaking change. The voice file and the draft-as-ceo skill were removed.
 - **0.34.0** (2026-12-05): a setup path for people who already have their own system.
+- **0.33.0** (2026-12-05): express setup with documented defaults.
+- **0.32.0** (2026-12-05): plainer onboarding for first-time users, and app users are pointed to the connector editor.
+- **0.31.0** (2026-12-05): the lines you read address you as "you".
+- **0.30.0** (2026-12-05): the lines you read are written in your chat language.
+- **0.29.0** (2026-12-05): in the app, terminal-only steps are replaced by the matching app action.
+- **0.28.0** (2026-12-05): your chief of staff talks in titles and keeps internal codes out of chat.
+- **0.27.0** (2026-11-29): the instruction file of a new hq is shorter.
+- **0.26.1** (2026-11-29): pushes from product repo clones are allowed.
+- **0.26.0** (2026-11-29): an optional org icon file is documented in the hq layout.
+- **0.25.1** (2026-11-25): GitHub details stay out of chat for a non-technical user.
+- **0.25.0** (2026-11-25): your task list can have categories, and your chief of staff can edit an existing scheduled task.
+- **0.24.0** (2026-11-25): a warning when the plugin is installed in more than one place.
+- **0.23.0** (2026-11-21): voice setup for drafts asks for the tone you want first.
+- **0.22.0** (2026-11-21): the voice file is found without a setting, and every draft comes in one format.
+- **0.21.0** (2026-11-20): a voice for drafts written under your name, and short tips at session start.
+- **0.20.0** (2026-11-19): a quiet start for chats renewed mid-way, and sub-items under pending items and tasks.
+
+### Earlier versions
+
+Versions 0.1.1 to 0.11.0 predate the changelog; their release date below is the day they were published on GitHub.
+
+- **0.19.0** (2026-11-18): departments hand file changes to helper agents and limit their shell commands.
+- **0.18.0** (2026-11-18): open work your chief of staff holds goes on the pending list, and you can choose to be asked instead of blocking risky commands.
+- **0.17.0** (2026-11-18): an optional task list, closing and reopening an org, plain wording for non-technical users, and leaner state files.
+- **0.16.0** (2026-11-18): permission rules allow routine actions and block destructive commands in every mode.
+- **0.15.1** (2026-11-18): safer permission rules for git and GitHub.
+- **0.15.0** (2026-11-18): permission rules follow your approval levels, and outward changes are recorded in the same turn.
+- **0.14.0** (2026-11-17): pending items are tagged by kind, plugin skills run without a prompt, and the size of the boot files is checked.
+- **0.13.0** (2026-11-07): a removed department's folder is archived instead of deleted.
+- **0.12.0** (2026-11-07): one folder per piece of long-running work, folder indexes, and a clean-up step in the weekly brief.
+- **0.11.0** (2026-11-07): repos are marked protected or not, procedures move into skills, and new hqs get an archive folder.
+- **0.10.0** (2026-11-07): a personal org type with a private folder, and advisory departments for health, money and paperwork.
+- **0.9.0** (2026-11-07): setup asks the chat language first, and repos that do not exist yet can be registered.
+- **0.8.1** (2026-11-07): one project-level install of the plugin is the supported way.
+- **0.8.0** (2026-11-07): setup no longer asks about connectors of other accounts.
+- **0.7.0** (2026-11-07): the plugin checks your hq version at session start and proposes upgrades.
+- **0.6.0** (2026-11-07): product repos and an optional roadmap board can be registered.
+- **0.5.0** (2026-11-07): vision and strategy files, and a plainer setup question about approvals.
+- **0.4.0** (2026-11-07): a reason is required for every elevated access, with clearer task-splitting rules.
+- **0.3.0** (2026-11-07): the setup wizard is renamed, and internal procedures are hidden from the slash menu.
+- **0.2.0** (2026-11-07): the chief of staff gets a name, and the org gets a purpose setting.
+- **0.1.1** (2026-11-07): shared rules for a group of orgs live in their own repo, and read-only and hands-on helper agents are added.
 
 ## Desktop app
 
@@ -42,3 +84,10 @@ Recent changes; full history: [plugin changelog](https://github.com/ceo-of-agent
 - **0.1.9** (2026-12-06): custom looks for departments, your chief of staff and you. A skills view. Connected skills reach chats. Voice settings removed.
 - **0.1.8** (2026-12-05): guided onboarding with clear errors and one requirements screen. Express setup. "I already have a system". Connectors in Settings.
 - **0.1.7** (2026-12-05): the plugin ships inside the app download.
+- **0.1.6** (2026-12-05): reply quotes, message state ticks, stop and replace, item titles instead of codes, and who is working on what.
+- **0.1.5** (2026-12-01): pending items open in the focus view, which always closes.
+- **0.1.4** (2026-11-30): item codes in chat are clickable even in code formatting.
+- **0.1.3** (2026-11-29): a Windows installer, plugin update errors are explained, and pending items open from chat.
+- **0.1.2** (2026-11-27): typing stays fast in long chats.
+- **0.1.1** (2026-11-25): "Check for Updates" in the app menu.
+- **0.1.0** (2026-11-25): first release of the desktop app.
