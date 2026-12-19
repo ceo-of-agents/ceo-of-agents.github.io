@@ -18,7 +18,7 @@ export default defineConfig({
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/ceo-of-agents/ceo-of-agents-core',
+          href: 'https://github.com/ceo-of-agents',
         },
       ],
       customCss: ['./src/styles/theme.css'],
