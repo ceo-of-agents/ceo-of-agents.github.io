@@ -36,6 +36,12 @@ Build with `npm run build` in `docs-site/` (output in `docs-site/dist/`).
 
 The workflow `.github/workflows/pages.yml` builds the docs, copies the landing files at the repo root into `_site/`, puts the docs build in `_site/docs/`, checks the result and deploys it to GitHub Pages from `main`. Pull requests only build and check. Publishing requires switching Pages to "GitHub Actions" in the repo settings (Settings, Pages, Source); until then Pages keeps building from the branch, and `_config.yml` keeps the docs source out of that build.
 
+## What's new pull request
+
+The reusable workflow `.github/workflows/whats-new-pr.yml` opens a pull request that adds one line to the docs page "What's new" after a release. The release workflows of the plugin and the desktop app call it with `product` (`plugin` or `app`) and `tag` (for example `v0.48.0`). It reads the release notes from the calling repository, and `scripts/whats-new/add-entry.mjs` turns them into one sentence with fixed rules (no network, no AI). Edit the wording on the pull request branch if needed. The pull request is never merged automatically: merging publishes the site.
+
+The calling repository needs the secret `SITE_PR_TOKEN`, passed as `site_token`: a fine-grained personal access token for this repository only, with Contents and Pull requests read and write. Without it the workflow fails with a clear message. Run the script tests with `node --test scripts/whats-new/*.test.mjs`.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).

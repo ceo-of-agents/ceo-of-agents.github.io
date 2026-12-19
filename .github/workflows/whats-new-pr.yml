@@ -1,0 +1,167 @@
+# Reusable workflow: opens a pull request that adds one "What's new" line to the docs.
+#
+# Called by the release workflows of the plugin (ceo-of-agents/ceo-of-agents-core)
+# and the desktop app (ceo-of-agents/ceo-of-agents-desktop) after a release.
+# It reads that release's notes from the calling repository (github.repository is
+# the caller) with the caller's github.token. It writes to this repository only with
+# site_token, a fine-grained personal access token limited to this repository with
+# Contents and Pull requests read and write.
+# The pull request is never merged automatically, because merging publishes the site.
+
+name: What's new pull request
+
+on:
+  workflow_call:
+    inputs:
+      product:
+        description: 'plugin or app'
+        type: string
+        required: true
+      tag:
+        description: 'Release tag in the calling repository, for example v0.48.0'
+        type: string
+        required: true
+    secrets:
+      site_token:
+        required: false
+
+permissions: {}
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      SITE_REPO: ceo-of-agents/ceo-of-agents.github.io
+    steps:
+      - name: Validate inputs and prepare
+        id: prep
+        env:
+          PRODUCT: ${{ inputs.product }}
+          TAG: ${{ inputs.tag }}
+          SITE_TOKEN: ${{ secrets.site_token }}
+          SOURCE_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          case "$PRODUCT" in
+            plugin|app) ;;
+            *) echo "::error::product must be plugin or app"; exit 1 ;;
+          esac
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::tag must look like v1.2.3"
+            exit 1
+          fi
+          if [ -z "$SITE_TOKEN" ]; then
+            echo "::error::The secret SITE_PR_TOKEN is missing in the calling repository. Create a fine-grained personal access token for ceo-of-agents/ceo-of-agents.github.io only, with Contents and Pull requests read and write, and store it as the repository secret SITE_PR_TOKEN."
+            exit 1
+          fi
+          echo "::add-mask::$SITE_TOKEN"
+          branch="whats-new/${PRODUCT}-${TAG}"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+          if [ "$PRODUCT" = "plugin" ]; then label="plugin"; else label="desktop app"; fi
+          echo "label=$label" >> "$GITHUB_OUTPUT"
+
+      - name: Look for an existing pull request
+        id: existing
+        env:
+          GH_TOKEN: ${{ secrets.site_token }}
+          BRANCH: ${{ steps.prep.outputs.branch }}
+        run: |
+          set -euo pipefail
+          found="$(gh pr list -R "$SITE_REPO" --head "$BRANCH" --state all --json url --jq '.[].url')"
+          if [ -n "$found" ]; then
+            echo "A pull request already exists for $BRANCH: $found"
+            echo "Existing pull request: $found" >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: steps.existing.outputs.skip != 'true'
+        with:
+          repository: ceo-of-agents/ceo-of-agents.github.io
+          ref: main
+          token: ${{ secrets.site_token }}
+          persist-credentials: true
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        if: steps.existing.outputs.skip != 'true'
+        with:
+          node-version: 22
+
+      - name: Fetch the release notes
+        id: notes
+        if: steps.existing.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" -R "$SOURCE_REPO" --json body,publishedAt > "$RUNNER_TEMP/release.json"
+          jq -r '.body // ""' "$RUNNER_TEMP/release.json" > "$RUNNER_TEMP/notes.md"
+          date="$(jq -r '.publishedAt' "$RUNNER_TEMP/release.json" | cut -c1-10)"
+          echo "date=$date" >> "$GITHUB_OUTPUT"
+
+      - name: Add the line
+        id: line
+        if: steps.existing.outputs.skip != 'true'
+        env:
+          PRODUCT: ${{ inputs.product }}
+          VERSION: ${{ steps.prep.outputs.version }}
+          RELEASE_DATE: ${{ steps.notes.outputs.date }}
+        run: |
+          set -euo pipefail
+          node scripts/whats-new/add-entry.mjs --product "$PRODUCT" --version "$VERSION" \
+            --date "$RELEASE_DATE" --notes-file "$RUNNER_TEMP/notes.md"
+          if git diff --quiet; then
+            echo "The line is already on main: nothing to do."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff -U0 -- docs-site | grep '^+- ' | sed 's/^+//' > "$RUNNER_TEMP/line.txt"
+          fi
+
+      - name: Commit and push the branch
+        if: steps.existing.outputs.skip != 'true' && steps.line.outputs.changed == 'true'
+        env:
+          BRANCH: ${{ steps.prep.outputs.branch }}
+          LABEL: ${{ steps.prep.outputs.label }}
+          VERSION: ${{ steps.prep.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add docs-site/src/content/docs/whats-new/index.md
+          git commit -m "docs: add what's new line for $LABEL $VERSION"
+          # Force only on this branch, so a half-finished earlier run is recovered.
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+
+      - name: Open the pull request
+        if: steps.existing.outputs.skip != 'true' && steps.line.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.site_token }}
+          BRANCH: ${{ steps.prep.outputs.branch }}
+          LABEL: ${{ steps.prep.outputs.label }}
+          VERSION: ${{ steps.prep.outputs.version }}
+          SOURCE_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          line="$(cat "$RUNNER_TEMP/line.txt")"
+          body="Adds this line to the What's new page:
+
+          $line
+
+          Source release: https://github.com/$SOURCE_REPO/releases/tag/$TAG
+
+          The line was generated from the release notes: edit the wording on this branch if needed. Merging publishes the docs site."
+          url="$(gh pr create -R "$SITE_REPO" --base main --head "$BRANCH" \
+            --title "docs: what's new for the $LABEL $VERSION" --body "$body")"
+          echo "Pull request: $url"
+          echo "Pull request: $url" >> "$GITHUB_STEP_SUMMARY"
