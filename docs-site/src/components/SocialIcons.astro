@@ -1,0 +1,67 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import config from 'virtual:starlight/user-config';
+
+// LinkedIn's official file, in the same colour as the GitHub icon: its alpha masks the link's colour.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const links = config.social || [];
+---
+
+<div class="social">
+  {links.map(({ label, href, icon }) => (
+    <a href={href} rel="me" aria-label={label}>
+      <Icon name={icon} size="24px" />
+    </a>
+  ))}
+  <a href="https://www.linkedin.com/company/ceo-of-agents/" aria-label="LinkedIn">
+    <span class="li-logo" aria-hidden="true" style={`--li-logo: url("${base}linkedin-white.png")`}></span>
+  </a>
+</div>
+
+<style>
+  /* 6px between 44px boxes leaves about the same space around the logo as before the divider. */
+  .social {
+    display: flex;
+    gap: 0.375rem;
+    align-items: center;
+  }
+  /* 44px box around a 24px mark; colours and hover as in Starlight's own social icons. */
+  .social a {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--sl-color-text-accent);
+  }
+  .social a:hover {
+    color: var(--sl-color-white);
+  }
+  .social a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .li-logo {
+    display: block;
+    width: calc(24px * 840 / 779);
+    height: 24px;
+    background-color: currentColor;
+    -webkit-mask: var(--li-logo) center / contain no-repeat;
+    mask: var(--li-logo) center / contain no-repeat;
+  }
+  @media (forced-colors: active) {
+    .li-logo {
+      forced-color-adjust: none;
+      background-color: LinkText;
+    }
+  }
+  /* The 44px boxes make the phone menu row taller: keep the theme select level with the icons,
+     and start the first mark on the menu's left edge. */
+  :global(.mobile-preferences) {
+    align-items: center;
+  }
+  :global(.mobile-preferences) .social {
+    margin-inline-start: -0.625rem;
+  }
+</style>

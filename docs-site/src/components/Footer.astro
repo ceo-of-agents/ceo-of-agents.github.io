@@ -1,0 +1,24 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+<div class="legal-link"><a href="/privacy/">Privacy</a></div>
+
+<style>
+  /* /privacy/ is on the main site, outside the docs base path. */
+  .legal-link {
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-sm);
+  }
+  .legal-link a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: var(--sl-color-gray-3);
+  }
+  .legal-link a:hover {
+    color: var(--sl-color-white);
+  }
+</style>

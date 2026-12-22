@@ -12,7 +12,7 @@ Then open http://localhost:8000.
 
 ## How it is built
 
-Plain HTML, CSS and JavaScript: `index.html`, `styles.css` and `script.js` at the repo root. There is no build step, no package manager and no third-party requests: the page loads only its own files, and the graphics (logo mark, charts, icons, film grain) are inline in the HTML and CSS.
+Plain HTML, CSS and JavaScript: `index.html`, `styles.css` and `script.js` at the repo root. There is no build step and no package manager. The page makes one third-party request, to GitHub's API for the list of releases, used for the download count and the download links; everything else it loads is its own files, and the graphics (logo mark, charts, icons, film grain) are inline in the HTML and CSS. The privacy page is `privacy/index.html`.
 
 The top of the page is one pinned, scroll-linked scene drawn on a single WebGL canvas (point sprites, one draw call per frame). Every state has a fallback:
 
