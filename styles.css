@@ -183,7 +183,7 @@ footer .fnote{flex-basis:100%;margin:2px 0 0;padding-top:16px;max-width:70ch;fon
 .mob .bottom .sub{display:none}
 .desk .bottom .ctas{justify-content:center;margin-top:16px}
 .mob .bottom .ctas{margin-top:0;gap:8px}
-.mob.tight .bottom .ctas{grid-template-columns:1fr 1fr}.mob.tight .bottom .btn.t{grid-column:1/-1}.mob.tight .bottom .btn{min-height:44px;padding:0 10px;font-size:15px}
+.mob.tight .bottom .ctas{grid-template-columns:1fr 1fr}.mob.tight .bottom .btn{min-height:44px;padding:0 10px;font-size:15px}
 .desk .bottom .note{margin-top:10px}
 .mob .bottom .note{margin-top:8px;line-height:1.4}
 .mob .bottom .guide{margin-top:0}
