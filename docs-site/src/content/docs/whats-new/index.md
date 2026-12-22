@@ -7,6 +7,7 @@ All changes since the first versions; full history: [plugin changelog](https://g
 
 ## Plugin
 
+- **0.48.0** (2026-12-22): add the schedule-task approval gate for scheduled tasks.
 - **0.47.0** (2026-12-18): the pending list is ordered by due date, and you can set your own order.
 - **0.46.0** (2026-12-17): pending items and tasks can have a due date.
 - **0.45.2** (2026-12-16): after a context compaction, you are reminded to save unsaved records to your hq.
