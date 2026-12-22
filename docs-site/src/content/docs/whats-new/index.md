@@ -70,7 +70,7 @@ Versions 0.1.1 to 0.11.0 predate the changelog; their release date below is the 
 
 ## Desktop app
 
-- **1.0.0** (2026-12-19): consume the design system foundation (fonts, tokens, base styles); port the chat window to the design system and 1 more.
+- **1.0.0** (2026-12-19): a new look for the whole app: chat, side panel, org chart, running work, settings, skills and the first-run screens.
 - **0.1.20** (2026-12-17): due dates show on waiting cards, and overdue items go to the top of the lists. Also build and test fixes.
 - **0.1.19** (2026-12-16): changes to your hq records are saved before a chat is renewed. Includes the 0.1.18 changes.
 - **0.1.18** (2026-12-16): not published as a release; its fix (the usage indicator stays visible on every screen) ships in 0.1.19.
