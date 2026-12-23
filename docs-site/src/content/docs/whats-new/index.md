@@ -72,6 +72,7 @@ Versions 0.1.1 to 0.11.0 predate the changelog; their release date below is the 
 
 ## Desktop app
 
+- **1.2.0** (2026-12-23): read the scheduled tasks of the Claude account (switched off); read the model list from Claude Code and 6 more.
 - **1.1.0** (2026-12-22): what waits on you is sorted by due date and urgency, or in the order you choose; running work shows what each department's helpers are doing.
 - **1.0.0** (2026-12-19): a new look for the whole app: chat, side panel, org chart, running work, settings, skills and the first-run screens.
 - **0.1.20** (2026-12-17): due dates show on waiting cards, and overdue items go to the top of the lists. Also build and test fixes.
