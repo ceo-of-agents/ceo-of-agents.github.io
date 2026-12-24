@@ -7,6 +7,7 @@ All changes since the first versions; full history: [plugin changelog](https://g
 
 ## Plugin
 
+- **0.49.1** (2026-12-24): accept scheduled task records written by the desktop app.
 - **0.49.0** (2026-12-22): add the rules for scheduled tasks.
 - **0.48.0** (2026-12-22): add the schedule-task approval gate for scheduled tasks.
 - **0.47.0** (2026-12-18): the pending list is ordered by due date, and you can set your own order.
