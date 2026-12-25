@@ -7,6 +7,8 @@ All changes since the first versions; full history: [plugin changelog](https://g
 
 ## Plugin
 
+- **0.49.2** (2026-12-24): read the report of a scheduled run from its log.
+- **0.49.1** (2026-12-24): accept scheduled task records written by the desktop app.
 - **0.49.0** (2026-12-22): add the rules for scheduled tasks.
 - **0.48.0** (2026-12-22): add the schedule-task approval gate for scheduled tasks.
 - **0.47.0** (2026-12-18): the pending list is ordered by due date, and you can set your own order.
@@ -72,6 +74,7 @@ Versions 0.1.1 to 0.11.0 predate the changelog; their release date below is the 
 
 ## Desktop app
 
+- **1.3.0** (2026-12-24): scheduled tasks. Create a task that Claude runs for your org even with your computer off, pick what it may use, try it first, then see what each run reported; pause, change or delete it from the app.
 - **1.2.0** (2026-12-23): copy or reply to any message, or to a selected passage; choose model and effort in one place; see when a newer Claude Code is out and update it from the app. Also fixes, including the window that stopped taking clicks.
 - **1.1.0** (2026-12-22): what waits on you is sorted by due date and urgency, or in the order you choose; running work shows what each department's helpers are doing.
 - **1.0.0** (2026-12-19): a new look for the whole app: chat, side panel, org chart, running work, settings, skills and the first-run screens.
