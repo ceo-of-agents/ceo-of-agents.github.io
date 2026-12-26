@@ -14,7 +14,7 @@ export default defineConfig({
     starlight({
       title: 'ceo-of-agents docs',
       description:
-        'Documentation for ceo-of-agents, a Claude Code plugin and desktop app with a chief of staff and departments of AI agents working from one git repo you own.',
+        'Documentation for ceo-of-agents: a chief of staff and departments of AI agents work from one git repo you own. Works with Claude Code today.',
       logo: { src: './src/assets/logo-mark.svg', alt: '' },
       favicon: '/favicon.ico',
       head: [
