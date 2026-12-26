@@ -14,6 +14,8 @@ Then open http://localhost:8000.
 
 Plain HTML, CSS and JavaScript: `index.html`, `styles.css` and `script.js` at the repo root. There is no build step and no package manager. The page makes one third-party request, to GitHub's API for the list of releases, used for the download count and the download links; everything else it loads is its own files, and the graphics (logo mark, charts, icons, film grain) are inline in the HTML and CSS. The privacy page is `privacy/index.html`.
 
+For search engines, `robots.txt`, the sitemap index `sitemap.xml` and `sitemap-pages.xml` are at the repo root, and the structured data (JSON-LD) is in the `<head>` of `index.html`; the docs build writes its own sitemap, `docs/sitemap-0.xml`. Add every new page outside the docs to `sitemap-pages.xml`.
+
 The top of the page is one pinned, scroll-linked scene drawn on a single WebGL canvas (point sprites, one draw call per frame). Every state has a fallback:
 
 - Without WebGL, the same scene is drawn with canvas 2D.
