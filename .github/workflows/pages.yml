@@ -2,9 +2,6 @@ name: Pages
 
 on:
   pull_request:
-    paths:
-      - 'docs-site/**'
-      - '.github/workflows/pages.yml'
   push:
     branches: [main]
   workflow_dispatch:
@@ -13,7 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  # Pull requests get their own group: a newer pending run cancels an older one, which must not drop a publish.
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
   cancel-in-progress: false
 
 jobs:

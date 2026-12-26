@@ -6,7 +6,7 @@ export const GET: APIRoute = async () => {
   const lines: string[] = [
     '# ceo-of-agents',
     '',
-    '> A Claude Code plugin and desktop app that gives you a chief of staff and departments of AI agents working from one git repo you own.',
+    '> Free, open-source app for macOS and Windows: a chief of staff and departments of AI agents work from one git repo you own. Works with Claude Code today.',
     '',
     'Prefer the .md version of each page: it is the same content as plain Markdown. The command /ceo-of-agents:init-fleet must be typed by the user; an agent cannot run it. The full text of every page is in llms-full.txt.',
     '',

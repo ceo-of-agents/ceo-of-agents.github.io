@@ -59,6 +59,8 @@ main,footer{position:relative;z-index:2}
 .btn:hover{border-color:var(--paper)}
 .note{font-size:14px;color:var(--muted);margin-top:10px}
 .guide{font-size:14px;margin-top:6px}.guide a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;display:inline-block;padding:6px 0}.guide a:hover{color:var(--paper);text-decoration-color:var(--teal)}
+/* the download count arrives late: keep its one line while hidden, so nothing above moves (no JS: no line) */
+.js #dlcount[hidden]{display:block;visibility:hidden}.js #dlcount[hidden]::before{content:"\a0"}
 #chartbox{display:none}
 .js #chartbox{display:block;position:absolute;inset:0;pointer-events:none;z-index:2}
 /* live pin */
