@@ -55,6 +55,11 @@ jobs:
           test -f _site/index.html || { echo "missing _site/index.html"; exit 1; }
           test -f _site/docs/index.html || { echo "missing _site/docs/index.html"; exit 1; }
           test -f _site/docs/llms.txt || { echo "missing _site/docs/llms.txt"; exit 1; }
+          test -f _site/robots.txt || { echo "missing _site/robots.txt"; exit 1; }
+          test -f _site/sitemap.xml || { echo "missing _site/sitemap.xml"; exit 1; }
+          test -f _site/sitemap-pages.xml || { echo "missing _site/sitemap-pages.xml"; exit 1; }
+          test -f _site/googleb7a16b1ba36cb7ae.html || { echo "missing _site/googleb7a16b1ba36cb7ae.html"; exit 1; }
+          test -f _site/docs/sitemap-0.xml || { echo "missing _site/docs/sitemap-0.xml"; exit 1; }
           if grep -rIEl 'https?://(localhost|127\.0\.0\.1)' _site/docs; then
             echo "localhost link found in _site/docs"
             exit 1
