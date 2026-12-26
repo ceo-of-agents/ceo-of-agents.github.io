@@ -16,6 +16,8 @@ Plain HTML, CSS and JavaScript: `index.html`, `styles.css` and `script.js` at th
 
 For search engines, `robots.txt`, the sitemap index `sitemap.xml` and `sitemap-pages.xml` are at the repo root, and the structured data (JSON-LD) is in the `<head>` of `index.html`; the docs build writes its own sitemap, `docs/sitemap-0.xml`. Add every new page outside the docs to `sitemap-pages.xml`.
 
+`googleb7a16b1ba36cb7ae.html` at the repo root proves ownership of the site to Google Search Console and must stay there, unchanged. It is not a page, so it is in no sitemap.
+
 The top of the page is one pinned, scroll-linked scene drawn on a single WebGL canvas (point sprites, one draw call per frame). Every state has a fallback:
 
 - Without WebGL, the same scene is drawn with canvas 2D.
