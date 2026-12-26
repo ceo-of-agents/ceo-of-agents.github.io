@@ -7,6 +7,7 @@ All changes since the first versions; full history: [plugin changelog](https://g
 
 ## Plugin
 
+- **0.51.0** (2026-12-26): make dispatched departments wait for their workers.
 - **0.50.0** (2026-12-26): mark a finished result so a front end can open it.
 - **0.49.3** (2026-12-25): describe the app as a writer of scheduled results.
 - **0.49.2** (2026-12-24): read the report of a scheduled run from its log.
