@@ -1,6 +1,7 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
 import config from 'virtual:starlight/user-config';
+import SiteLinks from './SiteLinks.astro';
 
 // LinkedIn's official file, in the same colour as the GitHub icon: its alpha masks the link's colour.
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -8,6 +9,7 @@ const links = config.social || [];
 ---
 
 <div class="social">
+  <SiteLinks place="header" />
   {links.map(({ label, href, icon }) => (
     <a href={href} rel="me" aria-label={label}>
       <Icon name={icon} size="24px" />

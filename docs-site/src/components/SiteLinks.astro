@@ -1,0 +1,52 @@
+---
+// The home page and its download buttons are on the main site, outside the docs base path.
+// Three places: the header (from 50rem up), the top of the phone menu, and, on pages
+// without a menu, above the title on phones.
+interface Props {
+  place: 'header' | 'menu' | 'page';
+}
+const { place } = Astro.props;
+---
+
+<div class:list={['site-links', 'not-content', 'print:hidden', place]}>
+  <a href="/" aria-label="ceo-of-agents home">Home</a>
+  <a href="/#download">Download</a>
+</div>
+
+<style>
+  .site-links {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: var(--sl-text-sm);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    margin: 0;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--sl-color-white);
+  }
+  /* The social icons are repeated at the foot of the phone menu: the links are at its top instead. */
+  :global(.mobile-preferences) .header {
+    display: none;
+  }
+  .menu,
+  .page {
+    gap: 1.5rem;
+  }
+  @media (min-width: 50rem) {
+    .menu,
+    .page {
+      display: none;
+    }
+  }
+</style>

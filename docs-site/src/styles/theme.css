@@ -149,3 +149,12 @@
 .sl-steps > li {
   padding-inline-start: calc(var(--bullet-size) + 1.25rem);
 }
+
+/* Narrow desktop header: tighter gaps, so the site title is not cut next to the Home and Download links. */
+@media (min-width: 50rem) and (max-width: 56rem) {
+  .header,
+  .header .right-group,
+  .header .social-icons {
+    gap: 0.5rem;
+  }
+}
