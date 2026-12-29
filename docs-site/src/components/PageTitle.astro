@@ -1,5 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/PageTitle.astro';
+import SiteLinks from './SiteLinks.astro';
 
 // Same URL plus .md (/docs/a/b/ -> /docs/a/b.md); the home is /docs/index.md.
 const isIndex = Astro.url.pathname.replace(/\/$/, '') === import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -7,6 +8,7 @@ const path = Astro.url.pathname;
 const mdUrl = isIndex ? `${path.replace(/\/$/, '')}/index.md` : `${path.replace(/\/$/, '')}.md`;
 ---
 
+{!Astro.locals.starlightRoute.hasSidebar && <SiteLinks place="page" />}
 <Default><slot /></Default>
 <div class="md-actions not-content">
   <button type="button" class="md-copy" data-md-url={mdUrl}>Copy Markdown</button>
