@@ -15,21 +15,42 @@ function hasName(r,n){return(r.assets||[]).some(function(a){return a&&a.name===n
 function latestRelease(rs){for(var i=0;i<rs.length;i++)if(rs[i]&&!rs[i].draft&&!rs[i].prerelease)return rs[i];return null}
 function siteName(rs,k){var r=latestRelease(rs);return r&&hasName(r,SITE[k])?SITE[k]:null}
 function totalDownloads(rs){var t=0;rs.forEach(function(r){if(!r||r.draft)return;(r.assets||[]).forEach(function(a){if(a&&/\.(dmg|exe)$/.test(a.name)&&a.download_count>0)t+=a.download_count})});return t}
-function countText(n){return'App downloads: '+n.toLocaleString('en-US')}
-function applyReleases(rs){
- $$('a[data-asset]').forEach(function(a){var n=siteName(rs,a.getAttribute('data-asset'));if(n)a.href=DL+n});
- var n=totalDownloads(rs),el=$('#dlcount');
- if(el&&n>0){el.textContent=countText(n);el.hidden=false}
+/* when GitHub does not answer: the same total from Shields.io, then the last count this browser showed */
+var BADGE='https://img.shields.io/github/downloads/ceo-of-agents/ceo-of-agents-desktop/total.json',SEEN='coa-downloads',WAIT=5000,LATEST=DL; /* a copy: DL is reused by the scene below */
+/* "208" is exact; "1.2k" is rounded; anything else is refused */
+function parseCount(v){var m=typeof v==='string'&&/^(?:(\d{1,9})|(\d{1,3}(?:\.\d{1,2})?)([kM]))$/.exec(v),n=m?(m[1]?+m[1]:m[2]*(m[3]==='k'?1e3:1e6)):0;return n>0?{n:n,exact:!!m[1],raw:v,text:m[1]?n.toLocaleString('en-US'):v}:null}
+function seenCount(){try{return parseCount(localStorage.getItem(SEEN))}catch(e){return null}}
+/* a live GitHub count always wins; any other count never replaces a higher exact one already seen */
+function showCount(c,live){
+ var el=$('#dlcount'),s=live?null:seenCount();
+ if(!el||!c)return;
+ if(s&&s.exact&&s.n>=c.n)c=s;
+ el.textContent='App downloads: '+c.text;el.hidden=false;
+ try{localStorage.setItem(SEEN,c.raw)}catch(e){}
 }
+function applyReleases(rs,live){
+ $$('a[data-asset]').forEach(function(a){var n=siteName(rs,a.getAttribute('data-asset'));if(n)a.href=LATEST+n});
+ showCount(parseCount(String(totalDownloads(rs))),live);
+}
+/* runs fail once, on an error or after WAIT; a late answer is still used */
+function orElse(p,fail){var ran=false,t=setTimeout(go,WAIT);function go(){if(ran)return;ran=true;clearTimeout(t);fail()}p.then(function(){ran=true;clearTimeout(t)},go)}
 function loadReleases(){
- var KEY='coa-releases',c;
- try{c=JSON.parse(sessionStorage.getItem(KEY));if(c&&Date.now()-c.t<6e5&&Array.isArray(c.d)){applyReleases(c.d);return}}catch(e){}
- if(!window.fetch)return;
- fetch(REL,{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ var KEY='coa-releases',c,answered=false;
+ try{c=JSON.parse(sessionStorage.getItem(KEY));if(c&&Date.now()-c.t<6e5&&Array.isArray(c.d)){applyReleases(c.d,false);return}}catch(e){}
+ function last(){if(!answered)showCount(seenCount())}
+ function badge(){
+  if(answered)return;
+  orElse(fetch(BADGE,{credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+   var n=parseCount(d&&d.value);if(!n)throw 0;
+   if(!answered)showCount(n);
+  }),last);
+ }
+ if(!window.fetch){last();return}
+ orElse(fetch(REL,{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   if(!Array.isArray(d))throw 0;
   try{sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d.map(function(r){return{draft:r.draft,prerelease:r.prerelease,assets:(r.assets||[]).map(function(a){return{name:a.name,download_count:a.download_count}})}})}))}catch(e){}
-  applyReleases(d);
- }).catch(function(){});
+  applyReleases(d,true);answered=true;
+ }),badge);
 }
 try{loadReleases()}catch(e){}
 var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
