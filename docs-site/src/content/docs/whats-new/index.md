@@ -78,6 +78,7 @@ Versions 0.1.1 to 0.11.0 predate the changelog; their release date below is the 
 
 ## Desktop app
 
+- **1.6.1** (2026-12-29): finished documents, pictures and, on macOS, local web pages open beside the chat; a right click in a text field shows the edit menu; cards follow your files again when file watching stops.
 - **1.5.0** (2026-12-26): edit a scheduled task or withdraw its approval, a clearer permission card, and a warning before you interrupt Claude while it works.
 - **1.4.0** (2026-12-25): record scheduled results in a locked run; resize the side panel, and a shortcut for it on Windows and 5 more.
 - **1.3.0** (2026-12-24): scheduled tasks. Create a task that Claude runs for your org even with your computer off, pick what it may use, try it first, then see what each run reported; pause, change or delete it from the app.
