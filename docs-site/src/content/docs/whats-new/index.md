@@ -7,6 +7,7 @@ All changes since the first versions; full history: [plugin changelog](https://g
 
 ## Plugin
 
+- **0.52.0** (2026-12-29): follow long-running subjects as streams, in place of initiatives.
 - **0.51.1** (2026-12-27): accept a finished result written in an earlier turn.
 - **0.51.0** (2026-12-26): make dispatched departments wait for their workers.
 - **0.50.0** (2026-12-26): mark a finished result so a front end can open it.
