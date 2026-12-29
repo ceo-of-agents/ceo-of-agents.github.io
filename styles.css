@@ -61,6 +61,27 @@ main,footer{position:relative;z-index:2}
 .guide{font-size:14px;margin-top:6px}.guide a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;display:inline-block;padding:6px 0}.guide a:hover{color:var(--paper);text-decoration-color:var(--teal)}
 /* the download count arrives late: keep its one line while hidden, so nothing above moves (no JS: no line) */
 .js #dlcount[hidden]{display:block;visibility:hidden}.js #dlcount[hidden]::before{content:"\a0"}
+/* the count line: the number, a short track, the next stop */
+#dlcount.dl{position:relative;width:fit-content;max-width:100%}
+.desk #dlcount.dl,.mob #dlcount.dl{margin-left:auto;margin-right:auto}
+.dl b{font-weight:600;color:var(--paper);font-variant-numeric:tabular-nums}
+.dl-nw{white-space:nowrap}
+/* the digits count inside the room of the final number */
+.dl-num{display:inline-block;position:relative;text-align:right}
+.dl-ghost{visibility:hidden}.dl-live{position:absolute;right:0;top:0}
+.dl-track{display:inline-block;width:72px;height:10px;margin:0 8px;vertical-align:-1px;overflow:visible;fill:var(--teal);stroke-width:2}
+.dl-track .rail{stroke:var(--connector)}.dl-track .travel{stroke:var(--teal)}
+.dl-track .ring{fill:none;stroke:var(--connector);stroke-width:1.5}
+@media (max-width:399.98px){.dl-track{margin:0 6px}}
+/* stops in the millions do not fit on one phone line with the track: leave it out */
+@media (min-width:375px) and (max-width:449.98px){.dl-long .dl-track{width:0;margin:0 5px;visibility:hidden}}
+/* narrow phones may need two lines: keep both, hidden or shown */
+@media (max-width:374.98px){.js #dlcount{min-height:2.8em}}
+/* its tooltip, above the line; the ::after bridges the gap for the mouse */
+.dl-tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:5;width:max-content;max-width:min(40em,100vw - 40px);padding:5px 8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--paper);font:400 13px/1.3 var(--sans);text-align:center;text-wrap:balance;visibility:hidden;opacity:0;transition:opacity .12s var(--appear)}
+.dl-tip::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+.dl-tip.open{visibility:visible;opacity:1}
+@media (prefers-reduced-motion:reduce){.dl-tip{transition:none}}
 #chartbox{display:none}
 .js #chartbox{display:block;position:absolute;inset:0;pointer-events:none;z-index:2}
 /* live pin */

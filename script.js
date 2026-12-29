@@ -20,12 +20,103 @@ var BADGE='https://img.shields.io/github/downloads/ceo-of-agents/ceo-of-agents-d
 /* "208" is exact; "1.2k" is rounded; anything else is refused */
 function parseCount(v){var m=typeof v==='string'&&/^(?:(\d{1,9})|(\d{1,3}(?:\.\d{1,2})?)([kM]))$/.exec(v),n=m?(m[1]?+m[1]:m[2]*(m[3]==='k'?1e3:1e6)):0;return n>0?{n:n,exact:!!m[1],raw:v,text:m[1]?n.toLocaleString('en-US'):v}:null}
 function seenCount(){try{return parseCount(localStorage.getItem(SEEN))}catch(e){return null}}
+/* the download count line: "208 downloads [track] next stop, 250" */
+var downloadLine=(function(){
+ /* every text of the line; {…} marks are filled in below */
+ var TEXT={
+  one:'download',many:'downloads',
+  next:'next stop, {stop}',
+  /* what screen readers get instead of the visible line */
+  said:'{count} app {noun}, updates included. Next stop, {stop}.',
+  tip:'Total downloads of every app version from GitHub releases, including updates and repeat downloads. The count may be slightly out of date.'
+ };
+ /* stops: these five, then STEPS times 10, 100, 1000 and on */
+ var FIRST=[0,100,250,500,750],STEPS=[100,125,150,200,250,300,400,500,750],RUN=900;
+ var reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,draw=bez(.4,0,.2,1);
+ /* goal: the state to reach; leg: where the current movement started; shown: what is on screen */
+ var ui,goal,leg,shown={},t0=null,raf=0;
+ function fmt(n){return n.toLocaleString('en-US')}
+ function model(text,n,exact){
+  var s=FIRST.slice(),v=Math.round(n),i,p,prev,next;
+  for(p=10;s[s.length-1]<=v;p*=10)for(i=0;i<STEPS.length;i++)s.push(STEPS[i]*p);
+  for(i=0;s[i+1]<=v;i++);
+  prev=s[i];next=s[i+1];
+  /* from: where the digits start, one stop back when the count is exactly on a stop; x: head of the travelled part, kept off both ends */
+  return{text:text,exact:exact,v:v,next:next,from:i&&v===prev?s[i-1]:prev,x:cl(3.5+64*(v-prev)/(next-prev),10,58)};
+ }
+ /* e: progress on the draw curve */
+ function paint(e){
+  var q=leg.e<1?(e-leg.e)/(1-leg.e):1;
+  shown.e=e;shown.n=Math.round(leg.n+(goal.v-leg.n)*q);shown.x=leg.x+(goal.x-leg.x)*q;
+  ui.live.textContent=goal.exact&&shown.n<goal.v?fmt(shown.n):goal.text;
+  ui.travel.setAttribute('x2',Math.min(64,shown.x));ui.head.setAttribute('cx',shown.x);
+ }
+ function settle(){cancelAnimationFrame(raf);leg={n:goal.v,x:goal.x,e:0};paint(1)}
+ function tick(t){
+  if(t0===null)t0=t;
+  var ms=t-t0;
+  paint(draw(Math.min(1,ms/RUN)));
+  if(ms<RUN)raf=requestAnimationFrame(tick);
+ }
+ function el(tag,cls,parent){var e=D.createElement(tag);e.className=cls;parent.appendChild(e);return e}
+ function shape(svg,tag,cls,attrs){var e=D.createElementNS('http://www.w3.org/2000/svg',tag),k;e.setAttribute('class',cls);for(k in attrs)e.setAttribute(k,attrs[k]);svg.appendChild(e);return e}
+ /* opens on mouse over, keyboard focus and tap; a second tap, a tap outside, Escape, blur and mouse leave close it */
+ function tooltip(line){
+  var tip=el('span','dl-tip',line),type='',was=false;
+  tip.textContent=TEXT.tip;tip.id='dl-tip';tip.setAttribute('role','tooltip');line.setAttribute('aria-describedby','dl-tip');
+  function open(on){tip.classList.toggle('open',on)}
+  function isOpen(){return tip.classList.contains('open')}
+  line.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')open(true)});
+  line.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')open(false)});
+  line.addEventListener('focus',function(){open(true)});
+  line.addEventListener('blur',function(){open(false)});
+  /* a tap may focus before it clicks: toggle from how it was when the finger went down */
+  line.addEventListener('pointerdown',function(e){type=e.pointerType;was=isOpen()});
+  line.addEventListener('click',function(e){if(!tip.contains(e.target))open(type==='mouse'||!(type?was:isOpen()));type=''});
+  D.addEventListener('pointerdown',function(e){if(!line.contains(e.target))open(false)});
+  D.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc')open(false)});
+ }
+ function build(line){
+  var u={},svg,vis,left,num;
+  line.textContent='';line.classList.add('dl');
+  vis=el('span','dl-vis',line);vis.setAttribute('aria-hidden','true');
+  left=el('span','dl-nw',vis);num=el('b','dl-num',left);
+  u.ghost=el('span','dl-ghost',num);u.live=el('span','dl-live',num);
+  u.noun=left.appendChild(D.createTextNode(''));
+  svg=shape(vis,'svg','dl-track',{viewBox:'0 0 72 10',focusable:'false'});
+  shape(svg,'line','rail',{x1:3.5,y1:5,x2:64,y2:5});
+  u.travel=shape(svg,'line','travel',{x1:3.5,y1:5,x2:3.5,y2:5});
+  shape(svg,'circle','ring',{cx:67.5,cy:5,r:3.5});
+  u.head=shape(svg,'circle','head',{cx:3.5,cy:5,r:3.5});
+  /* below 375px the line may wrap here */
+  vis.appendChild(D.createElement('wbr'));
+  u.end=el('span','dl-nw',vis);u.said=el('span','sr',line);
+  tooltip(line);
+  return u;
+ }
+ return function(text,n,exact){
+  var line=$('#dlcount'),first=!goal,noun,stop;
+  if(!first&&goal.text===text&&goal.exact===exact)return;
+  if(first)ui=build(line);
+  goal=model(text,n,exact);
+  noun=exact&&goal.v===1?TEXT.one:TEXT.many;stop=fmt(goal.next);
+  line.classList.toggle('dl-long',goal.next>=1e6);
+  ui.ghost.textContent=text;ui.noun.nodeValue=' '+noun;
+  ui.end.textContent=TEXT.next.replace('{stop}',stop);
+  ui.said.textContent=TEXT.said.replace('{count}',text).replace('{noun}',noun).replace('{stop}',stop);
+  if(reduced||!first&&shown.e>=1)settle();
+  else if(first){leg={n:exact?goal.from:goal.v,x:3.5,e:0};paint(0);raf=requestAnimationFrame(tick)}
+  /* still moving: go on from what is on screen, in the time left, and never count down */
+  else{leg={n:Math.min(shown.n,goal.v),x:shown.x,e:shown.e};paint(leg.e)}
+  line.hidden=false;
+ };
+})();
 /* a live GitHub count always wins; any other count never replaces a higher exact one already seen */
 function showCount(c,live){
  var el=$('#dlcount'),s=live?null:seenCount();
  if(!el||!c)return;
  if(s&&s.exact&&s.n>=c.n)c=s;
- el.textContent='App downloads: '+c.text;el.hidden=false;
+ downloadLine(c.text,c.n,c.exact);
  try{localStorage.setItem(SEEN,c.raw)}catch(e){}
 }
 function applyReleases(rs,live){
