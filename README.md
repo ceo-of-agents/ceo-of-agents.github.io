@@ -12,7 +12,7 @@ Then open http://localhost:8000.
 
 ## How it is built
 
-Plain HTML, CSS and JavaScript: `index.html`, `styles.css` and `script.js` at the repo root. There is no build step and no package manager. The page makes one third-party request, to GitHub's API for the list of releases, used for the download count and the download links; everything else it loads is its own files, and the graphics (logo mark, charts, icons, film grain) are inline in the HTML and CSS. The privacy page is `privacy/index.html`.
+Plain HTML, CSS and JavaScript: `index.html`, `styles.css` and `script.js` at the repo root. There is no build step and no package manager. The page makes one third-party request, to GitHub's API for the list of releases, used for the download count and the download links. Only if GitHub does not answer, it makes a second one, to Shields.io, for the download count; if that fails too, it shows the last count that browser saw. Everything else it loads is its own files, and the graphics (logo mark, charts, icons, film grain) are inline in the HTML and CSS. The privacy page is `privacy/index.html`.
 
 For search engines, `robots.txt`, the sitemap index `sitemap.xml` and `sitemap-pages.xml` are at the repo root, and the structured data (JSON-LD) is in the `<head>` of `index.html`; the docs build writes its own sitemap, `docs/sitemap-0.xml`. Add every new page outside the docs to `sitemap-pages.xml`.
 
