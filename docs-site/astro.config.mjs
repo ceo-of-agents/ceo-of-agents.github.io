@@ -18,6 +18,9 @@ export default defineConfig({
       logo: { src: './src/assets/logo-mark.svg', alt: '' },
       favicon: '/favicon.ico',
       head: [
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/assets/icons/favicon-48.png' } },
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/assets/icons/favicon-96.png' } },
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/assets/icons/favicon-192.png' } },
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://ceo-of-agents.github.io/assets/media/social-preview.png' } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1280' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '640' } },
