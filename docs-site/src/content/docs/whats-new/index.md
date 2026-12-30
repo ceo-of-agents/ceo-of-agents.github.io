@@ -79,6 +79,7 @@ Versions 0.1.1 to 0.11.0 predate the changelog; their release date below is the 
 
 ## Desktop app
 
+- **1.7.0** (2026-12-30): streams. Your long-running subjects have their own section in the side panel, each with where you stand, latest events and waiting items; the app can find the first ones in your history.
 - **1.6.1** (2026-12-29): finished documents, pictures and, on macOS, local web pages open beside the chat; a right click in a text field shows the edit menu; cards follow your files again when file watching stops.
 - **1.5.0** (2026-12-26): edit a scheduled task or withdraw its approval, a clearer permission card, and a warning before you interrupt Claude while it works.
 - **1.4.0** (2026-12-25): record scheduled results in a locked run; resize the side panel, and a shortcut for it on Windows and 5 more.
