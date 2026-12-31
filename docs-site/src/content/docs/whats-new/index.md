@@ -7,6 +7,7 @@ All changes since the first versions; full history: [plugin changelog](https://g
 
 ## Plugin
 
+- **0.54.0** (2026-12-31): warn after an hq commit when a stream outcome was not recorded.
 - **0.53.0** (2026-12-30): keep a derived state of each stream, rebuilt from its diary.
 - **0.52.0** (2026-12-29): follow long-running subjects as streams, in place of initiatives.
 - **0.51.1** (2026-12-27): accept a finished result written in an earlier turn.
