@@ -7,15 +7,11 @@ Each item gives the message, what happened and what to do. They follow the order
 
 ## Install
 
-### macOS says the app "cannot be opened" (first open)
+### macOS blocks version 1.8.0 or earlier
 
-**What happened:** the app is not notarized by Apple yet, so macOS blocks the first open.
+**What happened:** versions up to 1.8.0 are not notarized by Apple, so macOS blocks the first open. Later versions are, and open normally.
 
-**What to do:** click **Done**. Open **System Settings**, then **Privacy & Security**. Scroll to **Security** and click **Open Anyway** next to "CEO of Agents". Enter your Mac password. Or run this in Terminal:
-
-```bash
-xattr -dr com.apple.quarantine "/Applications/CEO of Agents.app"
-```
+**What to do:** download the [latest version](https://github.com/ceo-of-agents/ceo-of-agents-desktop/releases/latest) and replace the old app in **Applications**. Your orgs and settings stay. To open the old version anyway, click **Done**, open **System Settings**, then **Privacy & Security**, scroll to **Security** and click **Open Anyway**.
 
 ### "Windows protected your PC"
 
