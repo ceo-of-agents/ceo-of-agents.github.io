@@ -235,7 +235,7 @@ function actionsRow(c){
  var ap=button('ds-button ds-pressable ds-button--quiet ds-button--sm','Approve'),de=button('ds-button ds-pressable ds-button--quiet ds-button--sm','Decline'),re=button('ds-button ds-pressable ds-button--ghost ds-button--sm','Reply');
  ap.setAttribute('data-demo','approve');de.setAttribute('data-demo','decline');re.setAttribute('data-demo','reply');
  ap.addEventListener('click',function(){startPending(c,'approve')});de.addEventListener('click',function(){startPending(c,'decline')});
- re.addEventListener('click',function(){if(V.kind)closeView(false);ta.focus({preventScroll:true})});
+ re.addEventListener('click',function(){if(V.kind)closeView(false);ta.focus()});
  c.ap=ap;return add(a,ap,de,re)}
 function showActions(c,focus){
  var bar=c.card.querySelector('.ds-progress');if(bar)bar.remove();
@@ -312,11 +312,11 @@ async function start(idea,ri,mode){
  var list=el('ul','ds-waiting-list__items');add(list,c.li);cards.textContent='';cards.appendChild(list);
  showActions(c,false);counts();setState('waiting');setStream(r,1);
  announce('Waiting on you: '+r.title);
- /* move focus to Approve only when the window is on screen or already holds focus, and never out of the
-    composer: Enter there would approve */
+ /* move focus to Approve only when the button is on screen, and never out of the composer: Enter there would
+    approve */
  requestAnimationFrame(function(){
-  var b=win.getBoundingClientRect();
-  if(S.state==='waiting'&&!V.kind&&!ta.closest('.ds-composer').contains(document.activeElement)&&(win.contains(document.activeElement)||(b.bottom>0&&b.top<window.innerHeight)))c.ap.focus({preventScroll:true})})}
+  var b=c.ap.getBoundingClientRect();
+  if(S.state==='waiting'&&!V.kind&&!ta.closest('.ds-composer').contains(document.activeElement)&&b.top>=0&&b.bottom<=window.innerHeight)c.ap.focus({preventScroll:true})})}
 
 /* ---------- composer ---------- */
 function refreshSend(){send.disabled=!(ta.value.trim().length>0&&(S.state==='idle'||S.state==='done'||S.state==='waiting'))}
@@ -325,7 +325,9 @@ function submit(){var v=ta.value.trim();if(!v||send.disabled)return;ta.value='';
  if(S.state==='waiting'){addYou(v);reply(newTurn(),['Your OK is still needed: ',{item:S.card},'.']);refreshSend();return}
  refreshSend();var pk=pick(v);start(v,pk[0],pk[1])}
 ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit()}});
-send.addEventListener('click',submit);
+/* Send turns itself off once pressed, so move focus first: with a card waiting, back to the composer; a new idea, to
+   the conversation, like a suggestion */
+send.addEventListener('click',function(){(S.state==='waiting'?ta:tb).focus({preventScroll:true});submit()});
 
 /* ---------- decision dialog ---------- */
 var bd=null,back=null;
